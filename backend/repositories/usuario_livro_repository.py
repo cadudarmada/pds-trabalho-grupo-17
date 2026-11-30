@@ -15,6 +15,7 @@ class UsuarioLivroRepository:
             .options(
                 joinedload(UsuarioLivro.livro),
                 selectinload(UsuarioLivro.leituras),
+                selectinload(UsuarioLivro.resenhas),
             )
             .filter(UsuarioLivro.id == usuario_livro_id)
             .first()
@@ -30,6 +31,7 @@ class UsuarioLivroRepository:
             .options(
                 joinedload(UsuarioLivro.livro),
                 selectinload(UsuarioLivro.leituras),
+                selectinload(UsuarioLivro.resenhas),
             )
             .filter(
                 UsuarioLivro.id == usuario_livro_id,
@@ -48,6 +50,7 @@ class UsuarioLivroRepository:
             .options(
                 joinedload(UsuarioLivro.livro),
                 selectinload(UsuarioLivro.leituras),
+                selectinload(UsuarioLivro.resenhas),
             )
             .filter(
                 UsuarioLivro.usuario_id == usuario_id,
@@ -66,6 +69,7 @@ class UsuarioLivroRepository:
             .options(
                 joinedload(UsuarioLivro.livro),
                 selectinload(UsuarioLivro.leituras),
+                selectinload(UsuarioLivro.resenhas),
             )
             .filter(UsuarioLivro.usuario_id == usuario_id)
         )

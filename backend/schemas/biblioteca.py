@@ -40,10 +40,19 @@ class LivroBibliotecaResponse(BaseModel):
     capa: str | None = None
 
 
+class ResumoResenhaBibliotecaResponse(BaseModel):
+    id: int
+    texto: str
+    contem_spoiler: bool
+    data_criacao: datetime
+
+
 class ItemBibliotecaResponse(BaseModel):
     id: int
     status: StatusLeitura
     nota: float | None = None
+    total_resenhas: int = 0
+    ultima_resenha: ResumoResenhaBibliotecaResponse | None = None
     data_adicao: datetime
     livro: LivroBibliotecaResponse
 
@@ -62,10 +71,28 @@ class ItemBibliotecaResponse(BaseModel):
             else None
         )
 
+        resenhas = item.resenhas or []
+        ultima = (
+            max(resenhas, key=lambda resenha: (resenha.data_criacao, resenha.id))
+            if resenhas
+            else None
+        )
+
         return cls(
             id=item.id,
             status=StatusLeitura(item.status),
             nota=nota_atual,
+            total_resenhas=len(resenhas),
+            ultima_resenha=(
+                ResumoResenhaBibliotecaResponse(
+                    id=ultima.id,
+                    texto=ultima.texto,
+                    contem_spoiler=ultima.contem_spoiler,
+                    data_criacao=ultima.data_criacao,
+                )
+                if ultima is not None
+                else None
+            ),
             data_adicao=item.data_adicao,
             livro=LivroBibliotecaResponse(
                 id=livro.id,

@@ -137,6 +137,59 @@
   width: 115px;
 }
 
+.biblioteca-capa-botao {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.biblioteca-capa-botao:hover img {
+  opacity: 0.92;
+}
+
+.biblioteca-titulo-botao {
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.biblioteca-titulo-botao:hover h3 {
+  color: #397653;
+}
+
+.botao-detalhes-livro {
+  padding: 0;
+  margin-bottom: 4px;
+  border: none;
+  background: transparent;
+  color: #397653;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-detalhes-livro:hover {
+  text-decoration: underline;
+}
+
+.biblioteca-detalhes-extras {
+  margin-top: 8px;
+  padding: 12px 14px;
+  background-color: #f8faf9;
+  border: 1px solid #e3e9e5;
+  border-radius: 8px;
+}
+
+.biblioteca-informacoes .biblioteca-descricao-completa {
+  margin: 8px 0 0;
+  line-height: 1.55;
+  color: #4b5d53;
+}
+
 .biblioteca-capa img {
   width: 100%;
   height: 165px;

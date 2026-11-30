@@ -1,0 +1,245 @@
+.secao-resenhas {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #edf2ee;
+}
+
+.resenha-destaque-card {
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  background-color: #f8faf9;
+  border-left: 3px solid #397653;
+  border-radius: 0 8px 8px 0;
+}
+
+.resenha-rotulo-destaque {
+  font-size: 12px;
+  font-weight: 700;
+  color: #263b32;
+}
+
+.botao-toggle-resenhas {
+  padding: 6px 14px;
+  border: 1px solid #d5dfd8;
+  border-radius: 7px;
+  background-color: #ffffff;
+  color: #263b32;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.botao-toggle-resenhas:hover {
+  border-color: #397653;
+  color: #397653;
+  background-color: #edf3ef;
+}
+
+.resenhas-conteudo {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.resenha-mensagem {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.resenha-mensagem.sucesso {
+  color: #2d6043;
+}
+
+.resenha-mensagem.erro {
+  color: #b42318;
+}
+
+.resenha-dica,
+.resenha-estado {
+  margin: 0;
+  font-size: 13px;
+  color: #65746a;
+}
+
+.resenha-formulario,
+.resenha-edicao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resenha-formulario label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #263b32;
+}
+
+.resenha-formulario textarea,
+.resenha-edicao textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d5dfd8;
+  border-radius: 7px;
+  background-color: #f8faf9;
+  color: #263b32;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+
+.resenha-formulario textarea:focus,
+.resenha-edicao textarea:focus {
+  border-color: #397653;
+  background-color: #ffffff;
+}
+
+.resenha-formulario-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.checkbox-spoiler {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+}
+
+.resenha-formulario-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contador-caracteres {
+  font-size: 12px;
+  color: #7c8c81;
+}
+
+.botao-publicar-resenha {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 7px;
+  background-color: #397653;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-publicar-resenha:hover {
+  background-color: #2d6043;
+}
+
+.botao-publicar-resenha:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.botao-secundario {
+  padding: 7px 12px;
+  border: 1px solid #d5dfd8;
+  border-radius: 7px;
+  background-color: #ffffff;
+  color: #374151;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.resenhas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resenha-item {
+  padding: 12px 14px;
+  background-color: #f8faf9;
+  border: 1px solid #e3e9e5;
+  border-radius: 8px;
+}
+
+.resenha-cabecalho {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.resenha-data {
+  font-size: 12px;
+  color: #65746a;
+}
+
+.resenha-nota {
+  font-size: 12px;
+  font-weight: 600;
+  color: #b47b16;
+}
+
+.resenha-badge-spoiler {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.resenha-texto {
+  margin: 0 0 8px;
+  color: #263b32;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.resenha-spoiler-aviso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #65746a;
+  font-style: italic;
+}
+
+.resenha-acoes-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.botao-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #397653;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-link:hover {
+  text-decoration: underline;
+}
+
+.botao-link.perigo {
+  color: #b42318;
+}
+
+.botao-link:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

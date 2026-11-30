@@ -4,6 +4,7 @@ from schemas.biblioteca import (
     AtualizarStatusBibliotecaRequest,
     ItemBibliotecaResponse,
     LivroBibliotecaResponse,
+    ResumoResenhaBibliotecaResponse,
 )
 from schemas.livro import LivroPesquisaItem, PesquisaLivrosResponse
 from schemas.resenha import (

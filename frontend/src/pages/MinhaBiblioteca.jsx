@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AvaliacaoEstrelas from "../components/AvaliacaoEstrelas";
+import SecaoResenhasLivro from "../components/SecaoResenhasLivro";
 import "./MinhaBiblioteca.css";
 
 const OPCOES_STATUS = [
@@ -35,6 +36,7 @@ function MinhaBiblioteca() {
   const [feedbackPorItem, setFeedbackPorItem] = useState({});
   const [avaliandoId, setAvaliandoId] = useState(null);
   const [feedbackAvaliacaoPorItem, setFeedbackAvaliacaoPorItem] = useState({});
+  const [detalhesAbertos, setDetalhesAbertos] = useState(new Set());
 
   useEffect(() => {
     let ativo = true;
@@ -244,6 +246,41 @@ function MinhaBiblioteca() {
     }
   }
 
+  function handleAlternarDetalhes(itemId) {
+    setDetalhesAbertos((anterior) => {
+      const proximo = new Set(anterior);
+      if (proximo.has(itemId)) {
+        proximo.delete(itemId);
+      } else {
+        proximo.add(itemId);
+      }
+      return proximo;
+    });
+  }
+
+  function handleResenhasAlteradas(itemId, listaAtualizada) {
+    const maisRecente = listaAtualizada.length > 0 ? listaAtualizada[0] : null;
+
+    setItens((anterior) =>
+      anterior.map((item) =>
+        item.id === itemId
+          ? {
+              ...item,
+              total_resenhas: listaAtualizada.length,
+              ultima_resenha: maisRecente
+                ? {
+                    id: maisRecente.id,
+                    texto: maisRecente.texto,
+                    contem_spoiler: maisRecente.contem_spoiler,
+                    data_criacao: maisRecente.data_criacao,
+                  }
+                : null,
+            }
+          : item
+      )
+    );
+  }
+
   const totalLivros = itens.length;
   const rotuloTotal =
     totalLivros === 1 ? "1 livro" : `${totalLivros} livros`;
@@ -339,11 +376,17 @@ function MinhaBiblioteca() {
               const feedback = feedbackPorItem[item.id];
               const avaliandoEste = avaliandoId === item.id;
               const feedbackAvaliacao = feedbackAvaliacaoPorItem[item.id];
+              const detalhesVisiveis = detalhesAbertos.has(item.id);
               const classeBadge = `status-badge status-${item.status.toLowerCase()}`;
 
               return (
                 <article className="biblioteca-card" key={item.id}>
-                  <div className="biblioteca-capa">
+                  <button
+                    type="button"
+                    className="biblioteca-capa biblioteca-capa-botao"
+                    onClick={() => handleAlternarDetalhes(item.id)}
+                    title="Clique para ver detalhes do livro"
+                  >
                     {livro.capa ? (
                       <img
                         src={livro.capa}
@@ -354,11 +397,17 @@ function MinhaBiblioteca() {
                         Capa indisponível
                       </div>
                     )}
-                  </div>
+                  </button>
 
                   <div className="biblioteca-informacoes">
                     <div className="biblioteca-titulo-linha">
-                      <h3>{livro.titulo}</h3>
+                      <button
+                        type="button"
+                        className="biblioteca-titulo-botao"
+                        onClick={() => handleAlternarDetalhes(item.id)}
+                      >
+                        <h3>{livro.titulo}</h3>
+                      </button>
                       <span className={classeBadge}>
                         {ROTULO_POR_STATUS[item.status] || item.status}
                       </span>
@@ -368,18 +417,36 @@ function MinhaBiblioteca() {
                       {livro.autores.join(", ") || "Autor não informado"}
                     </p>
 
-                    <p className="biblioteca-meta">
-                      {livro.editora || "Editora não informada"}
-                      {" · "}
-                      {livro.data_publicacao || "Data não informada"}
-                    </p>
+                    <button
+                      type="button"
+                      className="botao-detalhes-livro"
+                      onClick={() => handleAlternarDetalhes(item.id)}
+                    >
+                      {detalhesVisiveis
+                        ? "Ocultar detalhes do livro"
+                        : "Ver detalhes do livro"}
+                    </button>
 
-                    <p className="biblioteca-data-adicao">
-                      Adicionado em {formatarData(item.data_adicao)}
-                    </p>
+                    {detalhesVisiveis && (
+                      <div className="biblioteca-detalhes-extras">
+                        <p className="biblioteca-meta">
+                          <strong>Editora:</strong>{" "}
+                          {livro.editora || "Não informada"}
+                          {" · "}
+                          <strong>Publicação:</strong>{" "}
+                          {livro.data_publicacao || "Não informada"}
+                          {livro.isbn ? ` · ISBN: ${livro.isbn}` : ""}
+                        </p>
 
-                    {livro.descricao && (
-                      <p className="biblioteca-descricao">{livro.descricao}</p>
+                        <p className="biblioteca-data-adicao">
+                          Adicionado à sua biblioteca em{" "}
+                          {formatarData(item.data_adicao)}
+                        </p>
+
+                        <p className="biblioteca-descricao-completa">
+                          {livro.descricao || "Sinopse não disponível."}
+                        </p>
+                      </div>
                     )}
 
                     <div className="biblioteca-status-controle">
@@ -450,6 +517,16 @@ function MinhaBiblioteca() {
                         </span>
                       )}
                     </div>
+
+                    <SecaoResenhasLivro
+                      usuarioLivroId={item.id}
+                      status={item.status}
+                      ultimaResenha={item.ultima_resenha}
+                      totalResenhas={item.total_resenhas}
+                      onResenhasAlteradas={(lista) =>
+                        handleResenhasAlteradas(item.id, lista)
+                      }
+                    />
                   </div>
                 </article>
               );
