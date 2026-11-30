@@ -68,3 +68,19 @@ class LivroNaoLidoError(ErroDominio):
         mensagem: str = "Apenas livros com status 'Lido' podem ser avaliados.",
     ) -> None:
         super().__init__(mensagem)
+
+
+class ResenhaInvalidaError(ErroDominio):
+    def __init__(
+        self,
+        mensagem: str = "Os dados da resenha são inválidos.",
+    ) -> None:
+        super().__init__(mensagem)
+
+
+class ResenhaNaoEncontradaError(ErroDominio):
+    def __init__(
+        self,
+        mensagem: str = "Resenha não encontrada.",
+    ) -> None:
+        super().__init__(mensagem)

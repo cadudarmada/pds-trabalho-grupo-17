@@ -10,11 +10,13 @@ from integrations.google_books_client import GoogleBooksClient
 from models.usuario import Usuario
 from repositories.leitura_repository import LeituraRepository
 from repositories.livro_repository import LivroRepository
+from repositories.resenha_repository import ResenhaRepository
 from repositories.usuario_livro_repository import UsuarioLivroRepository
 from repositories.usuario_repository import UsuarioRepository
 from services.avaliacao_service import AvaliacaoService
 from services.biblioteca_service import BibliotecaService
 from services.livro_service import LivroService
+from services.resenha_service import ResenhaService
 from services.usuario_service import UsuarioService
 
 bearer_scheme = HTTPBearer()
@@ -103,6 +105,26 @@ def get_avaliacao_service(
     return AvaliacaoService(
         usuario_livro_repository=usuario_livro_repository,
         leitura_repository=leitura_repository,
+    )
+
+
+def get_resenha_repository(
+    db: Session = Depends(get_db),
+) -> ResenhaRepository:
+    return ResenhaRepository(db)
+
+
+def get_resenha_service(
+    usuario_livro_repository: UsuarioLivroRepository = Depends(
+        get_usuario_livro_repository
+    ),
+    leitura_repository: LeituraRepository = Depends(get_leitura_repository),
+    resenha_repository: ResenhaRepository = Depends(get_resenha_repository),
+) -> ResenhaService:
+    return ResenhaService(
+        usuario_livro_repository=usuario_livro_repository,
+        leitura_repository=leitura_repository,
+        resenha_repository=resenha_repository,
     )
 
 

@@ -6,6 +6,11 @@ from schemas.biblioteca import (
     LivroBibliotecaResponse,
 )
 from schemas.livro import LivroPesquisaItem, PesquisaLivrosResponse
+from schemas.resenha import (
+    AtualizarResenhaRequest,
+    CriarResenhaRequest,
+    ResenhaResponse,
+)
 from schemas.usuario import (
     Token,
     UsuarioAutenticadoResponse,
@@ -16,13 +21,16 @@ from schemas.usuario import (
 
 __all__ = [
     "AdicionarLivroBibliotecaRequest",
+    "AtualizarResenhaRequest",
     "AtualizarStatusBibliotecaRequest",
     "AvaliacaoResponse",
     "AvaliarLivroRequest",
+    "CriarResenhaRequest",
     "ItemBibliotecaResponse",
     "LivroBibliotecaResponse",
     "LivroPesquisaItem",
     "PesquisaLivrosResponse",
+    "ResenhaResponse",
     "Token",
     "UsuarioAutenticadoResponse",
     "UsuarioCreate",
