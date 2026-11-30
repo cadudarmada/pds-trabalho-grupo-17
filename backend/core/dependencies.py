@@ -16,6 +16,7 @@ from repositories.usuario_repository import UsuarioRepository
 from services.avaliacao_service import AvaliacaoService
 from services.biblioteca_service import BibliotecaService
 from services.livro_service import LivroService
+from services.perfil_service import PerfilService
 from services.resenha_service import ResenhaService
 from services.usuario_service import UsuarioService
 
@@ -124,6 +125,20 @@ def get_resenha_service(
     return ResenhaService(
         usuario_livro_repository=usuario_livro_repository,
         leitura_repository=leitura_repository,
+        resenha_repository=resenha_repository,
+    )
+
+
+def get_perfil_service(
+    usuario_repository: UsuarioRepository = Depends(get_usuario_repository),
+    usuario_livro_repository: UsuarioLivroRepository = Depends(
+        get_usuario_livro_repository
+    ),
+    resenha_repository: ResenhaRepository = Depends(get_resenha_repository),
+) -> PerfilService:
+    return PerfilService(
+        usuario_repository=usuario_repository,
+        usuario_livro_repository=usuario_livro_repository,
         resenha_repository=resenha_repository,
     )
 

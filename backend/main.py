@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import biblioteca, livros, resenhas, usuarios
+from routers import biblioteca, livros, perfis, resenhas, usuarios
 
 app = FastAPI()
 
@@ -17,6 +17,7 @@ app.include_router(usuarios.router)
 app.include_router(livros.router)
 app.include_router(biblioteca.router)
 app.include_router(resenhas.router)
+app.include_router(perfis.router)
 
 
 @app.get("/")

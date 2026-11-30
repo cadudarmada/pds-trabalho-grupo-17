@@ -7,6 +7,11 @@ from schemas.biblioteca import (
     ResumoResenhaBibliotecaResponse,
 )
 from schemas.livro import LivroPesquisaItem, PesquisaLivrosResponse
+from schemas.perfil import (
+    EstatisticasLeitorResponse,
+    LeitorResumoResponse,
+    PerfilPublicoResponse,
+)
 from schemas.resenha import (
     AtualizarResenhaRequest,
     CriarResenhaRequest,
@@ -27,11 +32,15 @@ __all__ = [
     "AvaliacaoResponse",
     "AvaliarLivroRequest",
     "CriarResenhaRequest",
+    "EstatisticasLeitorResponse",
     "ItemBibliotecaResponse",
+    "LeitorResumoResponse",
     "LivroBibliotecaResponse",
     "LivroPesquisaItem",
+    "PerfilPublicoResponse",
     "PesquisaLivrosResponse",
     "ResenhaResponse",
+    "ResumoResenhaBibliotecaResponse",
     "Token",
     "UsuarioAutenticadoResponse",
     "UsuarioCreate",

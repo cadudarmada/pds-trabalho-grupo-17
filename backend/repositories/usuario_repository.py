@@ -29,3 +29,21 @@ class UsuarioRepository:
         self._db.commit()
         self._db.refresh(usuario)
         return usuario
+
+    def buscar_leitores(
+        self,
+        termo: str | None = None,
+        limite: int = 20,
+    ) -> list[Usuario]:
+        consulta = self._db.query(Usuario)
+
+        if termo is not None and termo.strip():
+            termo_busca = f"%{termo.strip()}%"
+            consulta = consulta.filter(Usuario.nome.ilike(termo_busca))
+
+        return (
+            consulta
+            .order_by(Usuario.data_criacao.desc(), Usuario.id.desc())
+            .limit(limite)
+            .all()
+        )
