@@ -1,4 +1,4 @@
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from models.usuario_livro import StatusLeitura, UsuarioLivro
 
@@ -12,7 +12,10 @@ class UsuarioLivroRepository:
     def buscar_por_id(self, usuario_livro_id: int) -> UsuarioLivro | None:
         return (
             self._db.query(UsuarioLivro)
-            .options(joinedload(UsuarioLivro.livro))
+            .options(
+                joinedload(UsuarioLivro.livro),
+                selectinload(UsuarioLivro.leituras),
+            )
             .filter(UsuarioLivro.id == usuario_livro_id)
             .first()
         )
@@ -24,7 +27,10 @@ class UsuarioLivroRepository:
     ) -> UsuarioLivro | None:
         return (
             self._db.query(UsuarioLivro)
-            .options(joinedload(UsuarioLivro.livro))
+            .options(
+                joinedload(UsuarioLivro.livro),
+                selectinload(UsuarioLivro.leituras),
+            )
             .filter(
                 UsuarioLivro.id == usuario_livro_id,
                 UsuarioLivro.usuario_id == usuario_id,
@@ -39,7 +45,10 @@ class UsuarioLivroRepository:
     ) -> UsuarioLivro | None:
         return (
             self._db.query(UsuarioLivro)
-            .options(joinedload(UsuarioLivro.livro))
+            .options(
+                joinedload(UsuarioLivro.livro),
+                selectinload(UsuarioLivro.leituras),
+            )
             .filter(
                 UsuarioLivro.usuario_id == usuario_id,
                 UsuarioLivro.livro_id == livro_id,
@@ -54,7 +63,10 @@ class UsuarioLivroRepository:
     ) -> list[UsuarioLivro]:
         consulta = (
             self._db.query(UsuarioLivro)
-            .options(joinedload(UsuarioLivro.livro))
+            .options(
+                joinedload(UsuarioLivro.livro),
+                selectinload(UsuarioLivro.leituras),
+            )
             .filter(UsuarioLivro.usuario_id == usuario_id)
         )
 

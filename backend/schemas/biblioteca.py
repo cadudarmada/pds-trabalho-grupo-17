@@ -43,15 +43,29 @@ class LivroBibliotecaResponse(BaseModel):
 class ItemBibliotecaResponse(BaseModel):
     id: int
     status: StatusLeitura
+    nota: float | None = None
     data_adicao: datetime
     livro: LivroBibliotecaResponse
 
     @classmethod
     def from_entity(cls, item: UsuarioLivro) -> "ItemBibliotecaResponse":
         livro = item.livro
+        leituras_avaliadas = [
+            leitura for leitura in (item.leituras or []) if leitura.nota is not None
+        ]
+        nota_atual = (
+            max(
+                leituras_avaliadas,
+                key=lambda leitura: (leitura.data_criacao, leitura.id),
+            ).nota
+            if leituras_avaliadas
+            else None
+        )
+
         return cls(
             id=item.id,
             status=StatusLeitura(item.status),
+            nota=nota_atual,
             data_adicao=item.data_adicao,
             livro=LivroBibliotecaResponse(
                 id=livro.id,

@@ -1,3 +1,4 @@
+from schemas.avaliacao import AvaliacaoResponse, AvaliarLivroRequest
 from schemas.biblioteca import (
     AdicionarLivroBibliotecaRequest,
     AtualizarStatusBibliotecaRequest,
@@ -16,6 +17,8 @@ from schemas.usuario import (
 __all__ = [
     "AdicionarLivroBibliotecaRequest",
     "AtualizarStatusBibliotecaRequest",
+    "AvaliacaoResponse",
+    "AvaliarLivroRequest",
     "ItemBibliotecaResponse",
     "LivroBibliotecaResponse",
     "LivroPesquisaItem",

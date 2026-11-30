@@ -8,9 +8,11 @@ from core.exceptions import TokenInvalidoError, UsuarioNaoEncontradoError
 from core.security import PasswordHasher, TokenService
 from integrations.google_books_client import GoogleBooksClient
 from models.usuario import Usuario
+from repositories.leitura_repository import LeituraRepository
 from repositories.livro_repository import LivroRepository
 from repositories.usuario_livro_repository import UsuarioLivroRepository
 from repositories.usuario_repository import UsuarioRepository
+from services.avaliacao_service import AvaliacaoService
 from services.biblioteca_service import BibliotecaService
 from services.livro_service import LivroService
 from services.usuario_service import UsuarioService
@@ -83,6 +85,24 @@ def get_biblioteca_service(
     return BibliotecaService(
         livro_repository=livro_repository,
         usuario_livro_repository=usuario_livro_repository,
+    )
+
+
+def get_leitura_repository(
+    db: Session = Depends(get_db),
+) -> LeituraRepository:
+    return LeituraRepository(db)
+
+
+def get_avaliacao_service(
+    usuario_livro_repository: UsuarioLivroRepository = Depends(
+        get_usuario_livro_repository
+    ),
+    leitura_repository: LeituraRepository = Depends(get_leitura_repository),
+) -> AvaliacaoService:
+    return AvaliacaoService(
+        usuario_livro_repository=usuario_livro_repository,
+        leitura_repository=leitura_repository,
     )
 
 

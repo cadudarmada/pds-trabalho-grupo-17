@@ -1,18 +1,26 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from core.dependencies import get_biblioteca_service, get_usuario_atual
+from core.dependencies import (
+    get_avaliacao_service,
+    get_biblioteca_service,
+    get_usuario_atual,
+)
 from core.exceptions import (
     LivroJaNaBibliotecaError,
     LivroNaoEncontradoNaBibliotecaError,
+    LivroNaoLidoError,
+    NotaInvalidaError,
     StatusLeituraInvalidoError,
 )
 from models.usuario import Usuario
 from models.usuario_livro import StatusLeitura
+from schemas.avaliacao import AvaliacaoResponse, AvaliarLivroRequest
 from schemas.biblioteca import (
     AdicionarLivroBibliotecaRequest,
     AtualizarStatusBibliotecaRequest,
     ItemBibliotecaResponse,
 )
+from services.avaliacao_service import AvaliacaoService
 from services.biblioteca_service import BibliotecaService
 
 router = APIRouter(
@@ -98,3 +106,56 @@ def atualizar_status_livro_biblioteca(
         )
 
     return ItemBibliotecaResponse.from_entity(item)
+
+
+@router.put(
+    "/{usuario_livro_id}/avaliacao",
+    response_model=AvaliacaoResponse,
+    status_code=status.HTTP_200_OK,
+)
+def avaliar_livro_biblioteca(
+    usuario_livro_id: int,
+    dados: AvaliarLivroRequest,
+    usuario_atual: Usuario = Depends(get_usuario_atual),
+    avaliacao_service: AvaliacaoService = Depends(get_avaliacao_service),
+):
+    try:
+        return avaliacao_service.avaliar_livro(
+            usuario_id=usuario_atual.id,
+            usuario_livro_id=usuario_livro_id,
+            nota=dados.nota,
+            data_inicio=dados.data_inicio,
+            data_termino=dados.data_termino,
+        )
+    except LivroNaoEncontradoNaBibliotecaError as erro:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=erro.mensagem,
+        )
+    except (LivroNaoLidoError, NotaInvalidaError) as erro:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=erro.mensagem,
+        )
+
+
+@router.get(
+    "/{usuario_livro_id}/avaliacoes",
+    response_model=list[AvaliacaoResponse],
+    status_code=status.HTTP_200_OK,
+)
+def listar_avaliacoes_livro(
+    usuario_livro_id: int,
+    usuario_atual: Usuario = Depends(get_usuario_atual),
+    avaliacao_service: AvaliacaoService = Depends(get_avaliacao_service),
+):
+    try:
+        return avaliacao_service.listar_avaliacoes_livro(
+            usuario_id=usuario_atual.id,
+            usuario_livro_id=usuario_livro_id,
+        )
+    except LivroNaoEncontradoNaBibliotecaError as erro:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=erro.mensagem,
+        )

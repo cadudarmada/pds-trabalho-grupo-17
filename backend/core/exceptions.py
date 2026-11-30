@@ -52,3 +52,19 @@ class StatusLeituraInvalidoError(ErroDominio):
         mensagem: str = "Status de leitura inválido.",
     ) -> None:
         super().__init__(mensagem)
+
+
+class NotaInvalidaError(ErroDominio):
+    def __init__(
+        self,
+        mensagem: str = "A nota deve estar entre 0,5 e 5,0 em intervalos de 0,5.",
+    ) -> None:
+        super().__init__(mensagem)
+
+
+class LivroNaoLidoError(ErroDominio):
+    def __init__(
+        self,
+        mensagem: str = "Apenas livros com status 'Lido' podem ser avaliados.",
+    ) -> None:
+        super().__init__(mensagem)
