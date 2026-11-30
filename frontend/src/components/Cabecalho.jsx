@@ -1,14 +1,48 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { API_URL } from "../utils/formatadores";
 import "./Cabecalho.css";
 
 function Cabecalho() {
   const navigate = useNavigate();
-  useLocation();
+  const location = useLocation();
 
-  const autenticado = Boolean(sessionStorage.getItem("access_token"));
+  const token = sessionStorage.getItem("access_token");
+  const autenticado = Boolean(token);
+  const idArmazenado = autenticado
+    ? sessionStorage.getItem("usuario_id") || ""
+    : "";
+  const [usuarioIdBuscado, setUsuarioIdBuscado] = useState("");
+  const usuarioId = autenticado ? idArmazenado || usuarioIdBuscado : "";
+
+  useEffect(() => {
+    if (!autenticado || idArmazenado) {
+      return;
+    }
+
+    let ativo = true;
+    fetch(`${API_URL}/usuarios/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((dados) => {
+        if (ativo && dados?.usuario_id) {
+          const idTexto = String(dados.usuario_id);
+          sessionStorage.setItem("usuario_id", idTexto);
+          setUsuarioIdBuscado(idTexto);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      ativo = false;
+    };
+  }, [autenticado, idArmazenado, token, location.pathname]);
 
   function handleSair() {
     sessionStorage.removeItem("access_token");
+    sessionStorage.removeItem("usuario_id");
+    setUsuarioIdBuscado("");
     navigate("/login");
   }
 
@@ -26,6 +60,7 @@ function Cabecalho() {
           <>
             <Link to="/biblioteca">Minha Biblioteca</Link>
             <Link to="/historico">Histórico</Link>
+            {usuarioId && <Link to={`/perfis/${usuarioId}`}>Meu Perfil</Link>}
             <button
               type="button"
               className="botao-sair"

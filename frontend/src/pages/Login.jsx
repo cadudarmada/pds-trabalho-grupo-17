@@ -76,12 +76,17 @@ function Login() {
 
       if (!respostaUsuario.ok) {
         sessionStorage.removeItem("access_token");
+        sessionStorage.removeItem("usuario_id");
 
         throw new Error(
           typeof dadosUsuario.detail === "string"
             ? dadosUsuario.detail
             : "Não foi possível validar a autenticação."
         );
+      }
+
+      if (dadosUsuario.usuario_id) {
+        sessionStorage.setItem("usuario_id", String(dadosUsuario.usuario_id));
       }
 
       setEmail("");
