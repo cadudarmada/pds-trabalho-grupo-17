@@ -14,7 +14,7 @@ from sqlalchemy.pool import StaticPool
 from fastapi.testclient import TestClient
 
 from core.database import Base, get_db
-from models import Leitura, Livro, Resenha, Usuario, UsuarioLivro
+from models import EventoHistorico, Leitura, Livro, Resenha, Usuario, UsuarioLivro
 from main import app
 
 

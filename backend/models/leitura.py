@@ -104,3 +104,14 @@ class Leitura(Base):
 
     def atualizar_nota(self, nova_nota: float) -> None:
         self.nota = self.validar_nota(nova_nota)
+
+    def atualizar_datas(
+        self,
+        data_inicio: date | None = None,
+        data_termino: date | None = None,
+    ) -> None:
+        novo_inicio = data_inicio if data_inicio is not None else self.data_inicio
+        novo_termino = data_termino if data_termino is not None else self.data_termino
+        self.validar_datas(novo_inicio, novo_termino)
+        self.data_inicio = novo_inicio
+        self.data_termino = novo_termino
