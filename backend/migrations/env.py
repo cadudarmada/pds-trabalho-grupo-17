@@ -6,7 +6,7 @@ from sqlalchemy import pool
 from alembic import context
 from core.config import settings
 from core.database import Base
-from models import Leitura, Livro, Usuario, UsuarioLivro
+from models import Leitura, Livro, Resenha, Usuario, UsuarioLivro
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config

@@ -50,6 +50,7 @@ class Leitura(Base):
     )
 
     usuario_livro = relationship("UsuarioLivro", back_populates="leituras")
+    resenhas = relationship("Resenha", back_populates="leitura")
 
     @classmethod
     def validar_nota(cls, nota: float) -> float:
