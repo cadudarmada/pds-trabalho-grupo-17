@@ -130,3 +130,68 @@ def test_obter_perfil_publico_completo_e_404_inexistente(client):
     inexistente = client.get("/perfis/9999")
     assert inexistente.status_code == 404
     assert inexistente.json()["detail"] == "Usuário não encontrado."
+
+
+def test_editar_perfil_username_foto_e_busca_por_arroba(client):
+    ana_id, headers_ana = _criar_usuario_e_obter_dados(
+        client, "Ana Silva", "ana@exemplo.com"
+    )
+    _, headers_bruno = _criar_usuario_e_obter_dados(
+        client, "Bruno Costa", "bruno@exemplo.com"
+    )
+
+    # Exige autenticação
+    sem_auth = client.patch("/perfis/meu", json={"username": "ana"})
+    assert sem_auth.status_code in (401, 403)
+
+    # Atualiza nome, @username (normalizado) e foto
+    resp_edit = client.patch(
+        "/perfis/meu",
+        headers=headers_ana,
+        json={
+            "nome": "Ana Clara Silva",
+            "username": "@Ana_Leitora",
+            "foto_perfil": "https://exemplo.com/avatar-ana.png",
+        },
+    )
+    assert resp_edit.status_code == 200
+    dados = resp_edit.json()
+    assert dados["nome"] == "Ana Clara Silva"
+    assert dados["username"] == "ana_leitora"
+    assert dados["foto_perfil"] == "https://exemplo.com/avatar-ana.png"
+
+    # Outro usuário não pode usar o mesmo username
+    resp_dup = client.patch(
+        "/perfis/meu",
+        headers=headers_bruno,
+        json={"username": "ana_leitora"},
+    )
+    assert resp_dup.status_code == 409
+
+    # Validação de username e foto inválidos
+    resp_invalido = client.patch(
+        "/perfis/meu",
+        headers=headers_ana,
+        json={"username": "a"},
+    )
+    assert resp_invalido.status_code == 400
+
+    resp_foto_invalida = client.patch(
+        "/perfis/meu",
+        headers=headers_ana,
+        json={"foto_perfil": "javascript:alert(1)"},
+    )
+    assert resp_foto_invalida.status_code == 400
+
+    # Busca de leitores encontra pelo @username (com e sem @)
+    busca_arroba = client.get("/perfis", params={"termo": "@ana_leitora"})
+    assert busca_arroba.status_code == 200
+    assert len(busca_arroba.json()) == 1
+    assert busca_arroba.json()[0]["id"] == ana_id
+    assert busca_arroba.json()[0]["username"] == "ana_leitora"
+    assert busca_arroba.json()[0]["foto_perfil"] == "https://exemplo.com/avatar-ana.png"
+
+    # Perfil público exibe username e foto
+    perfil = client.get(f"/perfis/{ana_id}").json()
+    assert perfil["username"] == "ana_leitora"
+    assert perfil["foto_perfil"] == "https://exemplo.com/avatar-ana.png"

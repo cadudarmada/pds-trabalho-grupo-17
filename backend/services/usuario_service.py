@@ -1,6 +1,8 @@
 from core.exceptions import (
     CredenciaisInvalidasError,
+    DadosPerfilInvalidosError,
     EmailJaCadastradoError,
+    UsernameJaEmUsoError,
     UsuarioNaoEncontradoError,
 )
 from core.security import PasswordHasher, TokenService
@@ -21,17 +23,36 @@ class UsuarioService:
         self._password_hasher = password_hasher
         self._token_service = token_service
 
-    def cadastrar(self, nome: str, email: str, senha: str) -> Usuario:
+    def cadastrar(
+        self,
+        nome: str,
+        email: str,
+        senha: str,
+        username: str | None = None,
+    ) -> Usuario:
         usuario_existente = self._usuario_repository.buscar_por_email(email)
 
         if usuario_existente is not None:
             raise EmailJaCadastradoError()
+
+        try:
+            username_normalizado = Usuario.normalizar_username(username)
+        except ValueError as erro:
+            raise DadosPerfilInvalidosError(str(erro)) from erro
+
+        if username_normalizado is not None:
+            if (
+                self._usuario_repository.buscar_por_username(username_normalizado)
+                is not None
+            ):
+                raise UsernameJaEmUsoError()
 
         senha_hash = self._password_hasher.gerar_hash(senha)
         novo_usuario = Usuario.criar(
             nome=nome,
             email=email,
             senha_hash=senha_hash,
+            username=username_normalizado,
         )
 
         return self._usuario_repository.criar(novo_usuario)

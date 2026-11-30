@@ -1,7 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from core.dependencies import get_usuario_atual, get_usuario_service
-from core.exceptions import CredenciaisInvalidasError, EmailJaCadastradoError
+from core.exceptions import (
+    CredenciaisInvalidasError,
+    DadosPerfilInvalidosError,
+    EmailJaCadastradoError,
+    UsernameJaEmUsoError,
+)
 from models.usuario import Usuario
 from schemas.usuario import (
     Token,
@@ -32,8 +37,19 @@ def cadastrar_usuario(
             nome=dados.nome,
             email=dados.email,
             senha=dados.senha,
+            username=dados.username,
         )
     except EmailJaCadastradoError as erro:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=erro.mensagem,
+        )
+    except UsernameJaEmUsoError as erro:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=erro.mensagem,
+        )
+    except DadosPerfilInvalidosError as erro:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=erro.mensagem,

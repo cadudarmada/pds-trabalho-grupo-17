@@ -1,11 +1,18 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from core.dependencies import get_perfil_service
-from core.exceptions import UsuarioNaoEncontradoError
+from core.dependencies import get_perfil_service, get_usuario_atual
+from core.exceptions import (
+    DadosPerfilInvalidosError,
+    UsernameJaEmUsoError,
+    UsuarioNaoEncontradoError,
+)
+from models.usuario import Usuario
 from schemas.biblioteca import ItemBibliotecaResponse
 from schemas.perfil import (
+    AtualizarPerfilRequest,
     EstatisticasLeitorResponse,
     LeitorResumoResponse,
+    PerfilEditadoResponse,
     PerfilPublicoResponse,
 )
 from schemas.resenha import ResenhaResponse
@@ -26,7 +33,7 @@ def buscar_leitores(
     termo: str | None = Query(
         default=None,
         max_length=100,
-        description="Nome do leitor para buscar",
+        description="Nome ou @username do leitor para buscar",
     ),
     limite: int = Query(default=20, ge=1, le=50),
     perfil_service: PerfilService = Depends(get_perfil_service),
@@ -37,6 +44,8 @@ def buscar_leitores(
         LeitorResumoResponse(
             id=entrada["usuario"].id,
             nome=entrada["usuario"].nome,
+            username=entrada["usuario"].username,
+            foto_perfil=entrada["usuario"].foto_perfil,
             data_criacao=entrada["usuario"].data_criacao,
             total_livros=entrada["total_livros"],
             total_lidos=entrada["total_lidos"],
@@ -44,6 +53,44 @@ def buscar_leitores(
         )
         for entrada in leitores
     ]
+
+
+@router.patch(
+    "/meu",
+    response_model=PerfilEditadoResponse,
+    status_code=status.HTTP_200_OK,
+)
+def atualizar_meu_perfil(
+    dados: AtualizarPerfilRequest,
+    usuario_atual: Usuario = Depends(get_usuario_atual),
+    perfil_service: PerfilService = Depends(get_perfil_service),
+):
+    campos_enviados = dados.model_fields_set
+
+    try:
+        return perfil_service.atualizar_perfil(
+            usuario_id=usuario_atual.id,
+            nome=dados.nome if "nome" in campos_enviados else None,
+            atualizar_username="username" in campos_enviados,
+            username=dados.username,
+            atualizar_foto="foto_perfil" in campos_enviados,
+            foto_perfil=dados.foto_perfil,
+        )
+    except UsernameJaEmUsoError as erro:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=erro.mensagem,
+        )
+    except DadosPerfilInvalidosError as erro:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=erro.mensagem,
+        )
+    except UsuarioNaoEncontradoError as erro:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=erro.mensagem,
+        )
 
 
 @router.get(
@@ -68,6 +115,8 @@ def obter_perfil_publico(
     return PerfilPublicoResponse(
         id=usuario.id,
         nome=usuario.nome,
+        username=usuario.username,
+        foto_perfil=usuario.foto_perfil,
         data_criacao=usuario.data_criacao,
         estatisticas=EstatisticasLeitorResponse(**perfil["estatisticas"]),
         destaques=[

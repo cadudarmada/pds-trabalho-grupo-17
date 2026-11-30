@@ -1,4 +1,9 @@
-from core.exceptions import UsuarioNaoEncontradoError
+from core.exceptions import (
+    DadosPerfilInvalidosError,
+    UsernameJaEmUsoError,
+    UsuarioNaoEncontradoError,
+)
+from models.usuario import Usuario
 from models.usuario_livro import StatusLeitura, UsuarioLivro
 from repositories.resenha_repository import ResenhaRepository
 from repositories.usuario_livro_repository import UsuarioLivroRepository
@@ -107,3 +112,50 @@ class PerfilService:
             "biblioteca": biblioteca,
             "resenhas_recentes": resenhas,
         }
+
+    def atualizar_perfil(
+        self,
+        usuario_id: int,
+        *,
+        nome: str | None = None,
+        atualizar_username: bool = False,
+        username: str | None = None,
+        atualizar_foto: bool = False,
+        foto_perfil: str | None = None,
+    ) -> Usuario:
+        usuario = self._usuario_repository.buscar_por_id(usuario_id)
+        if usuario is None:
+            raise UsuarioNaoEncontradoError()
+
+        try:
+            username_normalizado = (
+                Usuario.normalizar_username(username)
+                if atualizar_username
+                else usuario.username
+            )
+        except ValueError as erro:
+            raise DadosPerfilInvalidosError(str(erro)) from erro
+
+        if (
+            atualizar_username
+            and username_normalizado is not None
+            and username_normalizado != usuario.username
+        ):
+            dono_atual = self._usuario_repository.buscar_por_username(
+                username_normalizado
+            )
+            if dono_atual is not None and dono_atual.id != usuario.id:
+                raise UsernameJaEmUsoError()
+
+        try:
+            usuario.atualizar_perfil(
+                nome=nome,
+                atualizar_username=atualizar_username,
+                username=username_normalizado,
+                atualizar_foto=atualizar_foto,
+                foto_perfil=foto_perfil,
+            )
+        except ValueError as erro:
+            raise DadosPerfilInvalidosError(str(erro)) from erro
+
+        return self._usuario_repository.atualizar(usuario)

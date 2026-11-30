@@ -1,3 +1,4 @@
+from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from models.usuario import Usuario
@@ -24,7 +25,23 @@ class UsuarioRepository:
             .first()
         )
 
+    def buscar_por_username(self, username: str) -> Usuario | None:
+        username_normalizado = username.strip().lstrip("@").lower()
+        if not username_normalizado:
+            return None
+        return (
+            self._db.query(Usuario)
+            .filter(Usuario.username == username_normalizado)
+            .first()
+        )
+
     def criar(self, usuario: Usuario) -> Usuario:
+        self._db.add(usuario)
+        self._db.commit()
+        self._db.refresh(usuario)
+        return usuario
+
+    def atualizar(self, usuario: Usuario) -> Usuario:
         self._db.add(usuario)
         self._db.commit()
         self._db.refresh(usuario)
@@ -38,8 +55,12 @@ class UsuarioRepository:
         consulta = self._db.query(Usuario)
 
         if termo is not None and termo.strip():
-            termo_busca = f"%{termo.strip()}%"
-            consulta = consulta.filter(Usuario.nome.ilike(termo_busca))
+            termo_limpo = termo.strip()
+            termo_sem_arroba = termo_limpo.lstrip("@")
+            filtros = [Usuario.nome.ilike(f"%{termo_limpo}%")]
+            if termo_sem_arroba:
+                filtros.append(Usuario.username.ilike(f"%{termo_sem_arroba}%"))
+            consulta = consulta.filter(or_(*filtros))
 
         return (
             consulta

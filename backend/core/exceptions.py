@@ -11,6 +11,19 @@ class EmailJaCadastradoError(ErroDominio):
         super().__init__(mensagem)
 
 
+class UsernameJaEmUsoError(ErroDominio):
+    def __init__(self, mensagem: str = "Este @username já está em uso.") -> None:
+        super().__init__(mensagem)
+
+
+class DadosPerfilInvalidosError(ErroDominio):
+    def __init__(
+        self,
+        mensagem: str = "Os dados informados para o perfil são inválidos.",
+    ) -> None:
+        super().__init__(mensagem)
+
+
 class CredenciaisInvalidasError(ErroDominio):
     def __init__(self, mensagem: str = "E-mail ou senha incorretos.") -> None:
         super().__init__(mensagem)

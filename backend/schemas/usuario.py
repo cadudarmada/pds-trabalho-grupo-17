@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 class UsuarioCreate(BaseModel):
     nome: str = Field(min_length=3, max_length=100)
+    username: str | None = Field(default=None, max_length=31)
     email: EmailStr
     senha: str = Field(min_length=8, max_length=128)
 
@@ -27,6 +28,8 @@ class UsuarioLogin(BaseModel):
 class UsuarioResponse(BaseModel):
     id: int
     nome: str
+    username: str | None = None
+    foto_perfil: str | None = None
     email: EmailStr
     data_criacao: datetime
 
