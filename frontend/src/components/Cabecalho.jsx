@@ -25,6 +25,7 @@ function Cabecalho() {
         {autenticado ? (
           <>
             <Link to="/biblioteca">Minha Biblioteca</Link>
+            <Link to="/historico">Histórico</Link>
             <button
               type="button"
               className="botao-sair"

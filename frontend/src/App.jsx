@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Cadastro from "./pages/Cadastro";
+import HistoricoLeitura from "./pages/HistoricoLeitura";
 import Leitores from "./pages/Leitores";
 import Login from "./pages/Login";
 import MinhaBiblioteca from "./pages/MinhaBiblioteca";
@@ -20,6 +21,7 @@ function App() {
         <Route path="/cadastro" element={<Cadastro />} />
         <Route path="/login" element={<Login />} />
         <Route path="/biblioteca" element={<MinhaBiblioteca />} />
+        <Route path="/historico" element={<HistoricoLeitura />} />
       </Routes>
     </BrowserRouter>
   );
