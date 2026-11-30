@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../utils/formatadores";
 import "./Cadastro.css";
 
 function Login() {
@@ -32,7 +33,7 @@ function Login() {
 
     try {
       const resposta = await fetch(
-        "http://127.0.0.1:8000/usuarios/login",
+        `${API_URL}/usuarios/login`,
         {
           method: "POST",
           headers: {
@@ -62,7 +63,7 @@ function Login() {
       sessionStorage.setItem("access_token", dados.access_token);
 
       const respostaUsuario = await fetch(
-        "http://127.0.0.1:8000/usuarios/me",
+        `${API_URL}/usuarios/me`,
         {
           method: "GET",
           headers: {

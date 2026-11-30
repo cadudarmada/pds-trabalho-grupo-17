@@ -1,17 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL, formatarData, formatarNota } from "../utils/formatadores";
 import "./SecaoResenhasLivro.css";
-
-function formatarData(dataIso) {
-  if (!dataIso) {
-    return "";
-  }
-  return new Date(dataIso).toLocaleDateString("pt-BR");
-}
-
-function formatarNota(valor) {
-  return valor.toFixed(1).replace(".", ",");
-}
 
 function SecaoResenhasLivro({
   usuarioLivroId,
@@ -61,7 +51,7 @@ function SecaoResenhasLivro({
 
     try {
       const resposta = await fetch(
-        `http://127.0.0.1:8000/resenhas/biblioteca/${usuarioLivroId}`,
+        `${API_URL}/resenhas/biblioteca/${usuarioLivroId}`,
         {
           method: "GET",
           headers: { Authorization: `Bearer ${token}` },
@@ -116,7 +106,7 @@ function SecaoResenhasLivro({
 
     try {
       const resposta = await fetch(
-        `http://127.0.0.1:8000/resenhas/biblioteca/${usuarioLivroId}`,
+        `${API_URL}/resenhas/biblioteca/${usuarioLivroId}`,
         {
           method: "POST",
           headers: {
@@ -190,7 +180,7 @@ function SecaoResenhasLivro({
 
     try {
       const resposta = await fetch(
-        `http://127.0.0.1:8000/resenhas/${resenhaId}`,
+        `${API_URL}/resenhas/${resenhaId}`,
         {
           method: "PUT",
           headers: {
@@ -245,7 +235,7 @@ function SecaoResenhasLivro({
 
     try {
       const resposta = await fetch(
-        `http://127.0.0.1:8000/resenhas/${resenhaId}`,
+        `${API_URL}/resenhas/${resenhaId}`,
         {
           method: "DELETE",
           headers: { Authorization: `Bearer ${token}` },

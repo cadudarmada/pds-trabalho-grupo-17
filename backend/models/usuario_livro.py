@@ -91,3 +91,23 @@ class UsuarioLivro(Base):
     def atualizar_status(self, novo_status: StatusLeitura | str) -> None:
         status_validado = self.validar_status(novo_status)
         self.status = status_validado.value
+
+    def obter_nota_atual(self) -> float | None:
+        leituras_avaliadas = [
+            leitura for leitura in (self.leituras or []) if leitura.nota is not None
+        ]
+        if not leituras_avaliadas:
+            return None
+
+        ultima = max(
+            leituras_avaliadas,
+            key=lambda leitura: (leitura.data_criacao, leitura.id),
+        )
+        return ultima.nota
+
+    def obter_ultima_resenha(self):
+        resenhas = self.resenhas or []
+        if not resenhas:
+            return None
+
+        return max(resenhas, key=lambda resenha: (resenha.data_criacao, resenha.id))

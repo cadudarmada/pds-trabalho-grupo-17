@@ -20,20 +20,6 @@ class PerfilService:
         self._usuario_livro_repository = usuario_livro_repository
         self._resenha_repository = resenha_repository
 
-    @staticmethod
-    def _obter_nota_atual(item: UsuarioLivro) -> float | None:
-        leituras_avaliadas = [
-            leitura for leitura in (item.leituras or []) if leitura.nota is not None
-        ]
-        if not leituras_avaliadas:
-            return None
-
-        ultima = max(
-            leituras_avaliadas,
-            key=lambda leitura: (leitura.data_criacao, leitura.id),
-        )
-        return ultima.nota
-
     def buscar_leitores(
         self,
         termo: str | None = None,
@@ -88,7 +74,7 @@ class PerfilService:
             elif item.status == StatusLeitura.ABANDONADO.value:
                 total_abandonados += 1
 
-            nota = self._obter_nota_atual(item)
+            nota = item.obter_nota_atual()
             if nota is not None:
                 notas_itens.append((nota, item))
 

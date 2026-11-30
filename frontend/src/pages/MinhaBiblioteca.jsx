@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AvaliacaoEstrelas from "../components/AvaliacaoEstrelas";
 import SecaoResenhasLivro from "../components/SecaoResenhasLivro";
+import { API_URL, formatarData } from "../utils/formatadores";
 import "./MinhaBiblioteca.css";
 
 const OPCOES_STATUS = [
@@ -17,14 +18,6 @@ const ROTULO_POR_STATUS = {
   LIDO: "Lido",
   ABANDONADO: "Abandonado",
 };
-
-function formatarData(dataIso) {
-  if (!dataIso) {
-    return "";
-  }
-
-  return new Date(dataIso).toLocaleDateString("pt-BR");
-}
 
 function MinhaBiblioteca() {
   const navigate = useNavigate();
@@ -54,8 +47,8 @@ function MinhaBiblioteca() {
 
       const url =
         filtroStatus === "TODOS"
-          ? "http://127.0.0.1:8000/biblioteca"
-          : `http://127.0.0.1:8000/biblioteca?status=${encodeURIComponent(filtroStatus)}`;
+          ? `${API_URL}/biblioteca`
+          : `${API_URL}/biblioteca?status=${encodeURIComponent(filtroStatus)}`;
 
       try {
         const resposta = await fetch(url, {
@@ -120,7 +113,7 @@ function MinhaBiblioteca() {
 
     try {
       const resposta = await fetch(
-        `http://127.0.0.1:8000/biblioteca/${itemId}/status`,
+        `${API_URL}/biblioteca/${itemId}/status`,
         {
           method: "PATCH",
           headers: {
@@ -192,7 +185,7 @@ function MinhaBiblioteca() {
 
     try {
       const resposta = await fetch(
-        `http://127.0.0.1:8000/biblioteca/${itemId}/avaliacao`,
+        `${API_URL}/biblioteca/${itemId}/avaliacao`,
         {
           method: "PUT",
           headers: {

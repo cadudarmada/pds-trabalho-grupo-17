@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import {
+  API_URL,
+  estrelasSimbolos,
+  formatarData,
+  formatarMesAno,
+  formatarNota,
+  obterIniciais,
+} from "../utils/formatadores";
 import "./PerfilPublico.css";
 
 const OPCOES_FILTRO = [
@@ -16,52 +24,6 @@ const ROTULO_STATUS = {
   LIDO: "Lido",
   ABANDONADO: "Abandonado",
 };
-
-function obterIniciais(nome) {
-  if (!nome) {
-    return "?";
-  }
-
-  const partes = nome.trim().split(/\s+/).filter(Boolean);
-  if (partes.length === 1) {
-    return partes[0].slice(0, 2).toUpperCase();
-  }
-
-  return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
-}
-
-function formatarMesAno(dataIso) {
-  if (!dataIso) {
-    return "";
-  }
-
-  return new Date(dataIso).toLocaleDateString("pt-BR", {
-    month: "short",
-    year: "numeric",
-  });
-}
-
-function formatarData(dataIso) {
-  if (!dataIso) {
-    return "";
-  }
-
-  return new Date(dataIso).toLocaleDateString("pt-BR");
-}
-
-function formatarNota(nota) {
-  return nota.toFixed(1).replace(".", ",");
-}
-
-function estrelasSimbolos(nota) {
-  if (nota === null || nota === undefined) {
-    return "";
-  }
-
-  const cheias = Math.floor(nota);
-  const temMeia = nota % 1 !== 0;
-  return "★".repeat(cheias) + (temMeia ? "½" : "");
-}
 
 function PerfilPublico() {
   const { usuarioId } = useParams();
@@ -87,7 +49,7 @@ function PerfilPublico() {
 
       try {
         const resposta = await fetch(
-          `http://127.0.0.1:8000/perfis/${encodeURIComponent(usuarioId)}`
+          `${API_URL}/perfis/${encodeURIComponent(usuarioId)}`
         );
 
         if (!ativo) {

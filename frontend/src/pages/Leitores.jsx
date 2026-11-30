@@ -1,30 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { API_URL, formatarMesAno, obterIniciais } from "../utils/formatadores";
 import "./Leitores.css";
-
-function obterIniciais(nome) {
-  if (!nome) {
-    return "?";
-  }
-
-  const partes = nome.trim().split(/\s+/).filter(Boolean);
-  if (partes.length === 1) {
-    return partes[0].slice(0, 2).toUpperCase();
-  }
-
-  return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
-}
-
-function formatarMesAno(dataIso) {
-  if (!dataIso) {
-    return "";
-  }
-
-  return new Date(dataIso).toLocaleDateString("pt-BR", {
-    month: "short",
-    year: "numeric",
-  });
-}
 
 function Leitores() {
   const [termoInput, setTermoInput] = useState("");
@@ -41,8 +18,8 @@ function Leitores() {
       setErro("");
 
       const url = termoBusca
-        ? `http://127.0.0.1:8000/perfis?termo=${encodeURIComponent(termoBusca)}`
-        : "http://127.0.0.1:8000/perfis";
+        ? `${API_URL}/perfis?termo=${encodeURIComponent(termoBusca)}`
+        : `${API_URL}/perfis`;
 
       try {
         const resposta = await fetch(url);

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../utils/formatadores";
 import "./PesquisaLivros.css";
 
 function PesquisaLivros() {
@@ -26,7 +27,7 @@ function PesquisaLivros() {
       }
 
       try {
-        const resposta = await fetch("http://127.0.0.1:8000/biblioteca", {
+        const resposta = await fetch(`${API_URL}/biblioteca`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -77,7 +78,7 @@ function PesquisaLivros() {
 
     try {
       const resposta = await fetch(
-        `http://127.0.0.1:8000/livros/pesquisa?termo=${encodeURIComponent(termo)}`
+        `${API_URL}/livros/pesquisa?termo=${encodeURIComponent(termo)}`
       );
 
       const dados = await resposta.json();
@@ -120,7 +121,7 @@ function PesquisaLivros() {
     }));
 
     try {
-      const resposta = await fetch("http://127.0.0.1:8000/biblioteca", {
+      const resposta = await fetch(`${API_URL}/biblioteca`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

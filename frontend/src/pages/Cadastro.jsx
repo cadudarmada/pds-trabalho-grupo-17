@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { API_URL } from "../utils/formatadores";
 import "./Cadastro.css";
 
 function Cadastro() {
@@ -36,7 +37,7 @@ async function handleSubmit(event) {
 
   try {
     const resposta = await fetch(
-      "http://127.0.0.1:8000/usuarios/cadastro",
+      `${API_URL}/usuarios/cadastro`,
       {
         method: "POST",
         headers: {

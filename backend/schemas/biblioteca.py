@@ -59,24 +59,9 @@ class ItemBibliotecaResponse(BaseModel):
     @classmethod
     def from_entity(cls, item: UsuarioLivro) -> "ItemBibliotecaResponse":
         livro = item.livro
-        leituras_avaliadas = [
-            leitura for leitura in (item.leituras or []) if leitura.nota is not None
-        ]
-        nota_atual = (
-            max(
-                leituras_avaliadas,
-                key=lambda leitura: (leitura.data_criacao, leitura.id),
-            ).nota
-            if leituras_avaliadas
-            else None
-        )
-
+        nota_atual = item.obter_nota_atual()
         resenhas = item.resenhas or []
-        ultima = (
-            max(resenhas, key=lambda resenha: (resenha.data_criacao, resenha.id))
-            if resenhas
-            else None
-        )
+        ultima = item.obter_ultima_resenha()
 
         return cls(
             id=item.id,
