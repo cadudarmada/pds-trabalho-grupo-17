@@ -46,6 +46,11 @@ class UsuarioLivro(Base):
 
     usuario = relationship("Usuario", back_populates="livros_biblioteca")
     livro = relationship("Livro", back_populates="usuarios_biblioteca")
+    leituras = relationship(
+        "Leitura",
+        back_populates="usuario_livro",
+        cascade="all, delete-orphan",
+    )
 
     @staticmethod
     def validar_status(status: StatusLeitura | str) -> StatusLeitura:
