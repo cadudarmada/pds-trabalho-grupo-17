@@ -1,12 +1,17 @@
+from datetime import date
+
 from core.exceptions import (
     LivroJaNaBibliotecaError,
     LivroNaoEncontradoNaBibliotecaError,
     StatusLeituraInvalidoError,
 )
+from models.leitura import Leitura
 from models.livro import Livro
 from models.usuario_livro import StatusLeitura, UsuarioLivro
+from repositories.leitura_repository import LeituraRepository
 from repositories.livro_repository import LivroRepository
 from repositories.usuario_livro_repository import UsuarioLivroRepository
+from services.historico_service import HistoricoService
 
 
 class BibliotecaService:
@@ -16,9 +21,13 @@ class BibliotecaService:
         self,
         livro_repository: LivroRepository,
         usuario_livro_repository: UsuarioLivroRepository,
+        leitura_repository: LeituraRepository | None = None,
+        historico_service: HistoricoService | None = None,
     ) -> None:
         self._livro_repository = livro_repository
         self._usuario_livro_repository = usuario_livro_repository
+        self._leitura_repository = leitura_repository
+        self._historico_service = historico_service
 
     def adicionar_livro(
         self,
@@ -60,7 +69,12 @@ class BibliotecaService:
             livro_id=livro.id,
         )
 
-        return self._usuario_livro_repository.criar(novo_item)
+        item_salvo = self._usuario_livro_repository.criar(novo_item)
+
+        if self._historico_service is not None:
+            self._historico_service.registrar_adicao(item_salvo)
+
+        return item_salvo
 
     def listar_biblioteca(
         self,
@@ -86,9 +100,45 @@ class BibliotecaService:
         if item is None:
             raise LivroNaoEncontradoNaBibliotecaError()
 
+        status_anterior = item.status
+
         try:
             item.atualizar_status(novo_status)
         except ValueError as erro:
             raise StatusLeituraInvalidoError(str(erro)) from erro
 
-        return self._usuario_livro_repository.atualizar(item)
+        item_atualizado = self._usuario_livro_repository.atualizar(item)
+
+        if item_atualizado.status != status_anterior:
+            self._registrar_datas_leitura(item_atualizado)
+            if self._historico_service is not None:
+                self._historico_service.registrar_mudanca_status(item_atualizado)
+
+        return item_atualizado
+
+    def _registrar_datas_leitura(self, item: UsuarioLivro) -> None:
+        if self._leitura_repository is None:
+            return
+
+        hoje = date.today()
+
+        if item.status == StatusLeitura.LENDO.value:
+            leitura = self._leitura_repository.buscar_ultima_por_usuario_livro(item.id)
+            if leitura is None:
+                self._leitura_repository.criar(
+                    Leitura.criar(usuario_livro_id=item.id, data_inicio=hoje)
+                )
+            elif leitura.data_inicio is None:
+                leitura.atualizar_datas(data_inicio=hoje)
+                self._leitura_repository.atualizar(leitura)
+        elif item.status == StatusLeitura.LIDO.value:
+            leitura = self._leitura_repository.buscar_ultima_por_usuario_livro(item.id)
+            if leitura is None:
+                self._leitura_repository.criar(
+                    Leitura.criar(usuario_livro_id=item.id, data_termino=hoje)
+                )
+            elif leitura.data_termino is None and (
+                leitura.data_inicio is None or hoje >= leitura.data_inicio
+            ):
+                leitura.atualizar_datas(data_termino=hoje)
+                self._leitura_repository.atualizar(leitura)

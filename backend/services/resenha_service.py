@@ -9,6 +9,7 @@ from models.usuario_livro import StatusLeitura
 from repositories.leitura_repository import LeituraRepository
 from repositories.resenha_repository import ResenhaRepository
 from repositories.usuario_livro_repository import UsuarioLivroRepository
+from services.historico_service import HistoricoService
 
 
 class ResenhaService:
@@ -19,10 +20,12 @@ class ResenhaService:
         usuario_livro_repository: UsuarioLivroRepository,
         leitura_repository: LeituraRepository,
         resenha_repository: ResenhaRepository,
+        historico_service: HistoricoService | None = None,
     ) -> None:
         self._usuario_livro_repository = usuario_livro_repository
         self._leitura_repository = leitura_repository
         self._resenha_repository = resenha_repository
+        self._historico_service = historico_service
 
     def criar_resenha(
         self,
@@ -58,7 +61,12 @@ class ResenhaService:
         except ValueError as erro:
             raise ResenhaInvalidaError(str(erro)) from erro
 
-        return self._resenha_repository.criar(nova_resenha)
+        resenha_salva = self._resenha_repository.criar(nova_resenha)
+
+        if self._historico_service is not None:
+            self._historico_service.registrar_resenha(item)
+
+        return resenha_salva
 
     def atualizar_resenha(
         self,

@@ -8,6 +8,7 @@ from core.exceptions import TokenInvalidoError, UsuarioNaoEncontradoError
 from core.security import PasswordHasher, TokenService
 from integrations.google_books_client import GoogleBooksClient
 from models.usuario import Usuario
+from repositories.historico_repository import HistoricoRepository
 from repositories.leitura_repository import LeituraRepository
 from repositories.livro_repository import LivroRepository
 from repositories.resenha_repository import ResenhaRepository
@@ -15,6 +16,7 @@ from repositories.usuario_livro_repository import UsuarioLivroRepository
 from repositories.usuario_repository import UsuarioRepository
 from services.avaliacao_service import AvaliacaoService
 from services.biblioteca_service import BibliotecaService
+from services.historico_service import HistoricoService
 from services.livro_service import LivroService
 from services.perfil_service import PerfilService
 from services.resenha_service import ResenhaService
@@ -79,16 +81,16 @@ def get_usuario_livro_repository(
     return UsuarioLivroRepository(db)
 
 
-def get_biblioteca_service(
-    livro_repository: LivroRepository = Depends(get_livro_repository),
-    usuario_livro_repository: UsuarioLivroRepository = Depends(
-        get_usuario_livro_repository
-    ),
-) -> BibliotecaService:
-    return BibliotecaService(
-        livro_repository=livro_repository,
-        usuario_livro_repository=usuario_livro_repository,
-    )
+def get_historico_repository(
+    db: Session = Depends(get_db),
+) -> HistoricoRepository:
+    return HistoricoRepository(db)
+
+
+def get_historico_service(
+    historico_repository: HistoricoRepository = Depends(get_historico_repository),
+) -> HistoricoService:
+    return HistoricoService(historico_repository=historico_repository)
 
 
 def get_leitura_repository(
@@ -97,15 +99,33 @@ def get_leitura_repository(
     return LeituraRepository(db)
 
 
+def get_biblioteca_service(
+    livro_repository: LivroRepository = Depends(get_livro_repository),
+    usuario_livro_repository: UsuarioLivroRepository = Depends(
+        get_usuario_livro_repository
+    ),
+    leitura_repository: LeituraRepository = Depends(get_leitura_repository),
+    historico_service: HistoricoService = Depends(get_historico_service),
+) -> BibliotecaService:
+    return BibliotecaService(
+        livro_repository=livro_repository,
+        usuario_livro_repository=usuario_livro_repository,
+        leitura_repository=leitura_repository,
+        historico_service=historico_service,
+    )
+
+
 def get_avaliacao_service(
     usuario_livro_repository: UsuarioLivroRepository = Depends(
         get_usuario_livro_repository
     ),
     leitura_repository: LeituraRepository = Depends(get_leitura_repository),
+    historico_service: HistoricoService = Depends(get_historico_service),
 ) -> AvaliacaoService:
     return AvaliacaoService(
         usuario_livro_repository=usuario_livro_repository,
         leitura_repository=leitura_repository,
+        historico_service=historico_service,
     )
 
 
@@ -121,11 +141,13 @@ def get_resenha_service(
     ),
     leitura_repository: LeituraRepository = Depends(get_leitura_repository),
     resenha_repository: ResenhaRepository = Depends(get_resenha_repository),
+    historico_service: HistoricoService = Depends(get_historico_service),
 ) -> ResenhaService:
     return ResenhaService(
         usuario_livro_repository=usuario_livro_repository,
         leitura_repository=leitura_repository,
         resenha_repository=resenha_repository,
+        historico_service=historico_service,
     )
 
 

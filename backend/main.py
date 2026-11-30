@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import biblioteca, livros, perfis, resenhas, usuarios
+from routers import biblioteca, historico, livros, perfis, resenhas, usuarios
 
 app = FastAPI()
 
@@ -16,6 +16,7 @@ app.add_middleware(
 app.include_router(usuarios.router)
 app.include_router(livros.router)
 app.include_router(biblioteca.router)
+app.include_router(historico.router)
 app.include_router(resenhas.router)
 app.include_router(perfis.router)
 

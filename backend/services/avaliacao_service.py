@@ -9,6 +9,7 @@ from models.leitura import Leitura
 from models.usuario_livro import StatusLeitura
 from repositories.leitura_repository import LeituraRepository
 from repositories.usuario_livro_repository import UsuarioLivroRepository
+from services.historico_service import HistoricoService
 
 
 class AvaliacaoService:
@@ -18,9 +19,11 @@ class AvaliacaoService:
         self,
         usuario_livro_repository: UsuarioLivroRepository,
         leitura_repository: LeituraRepository,
+        historico_service: HistoricoService | None = None,
     ) -> None:
         self._usuario_livro_repository = usuario_livro_repository
         self._leitura_repository = leitura_repository
+        self._historico_service = historico_service
 
     def avaliar_livro(
         self,
@@ -61,17 +64,22 @@ class AvaliacaoService:
                 leitura_existente.atualizar_nota(nota)
                 leitura_existente.data_inicio = nova_data_inicio
                 leitura_existente.data_termino = nova_data_termino
-                return self._leitura_repository.atualizar(leitura_existente)
-
-            nova_leitura = Leitura.criar(
-                usuario_livro_id=item.id,
-                nota=nota,
-                data_inicio=data_inicio,
-                data_termino=data_termino,
-            )
-            return self._leitura_repository.criar(nova_leitura)
+                leitura_salva = self._leitura_repository.atualizar(leitura_existente)
+            else:
+                nova_leitura = Leitura.criar(
+                    usuario_livro_id=item.id,
+                    nota=nota,
+                    data_inicio=data_inicio,
+                    data_termino=data_termino,
+                )
+                leitura_salva = self._leitura_repository.criar(nova_leitura)
         except ValueError as erro:
             raise NotaInvalidaError(str(erro)) from erro
+
+        if self._historico_service is not None and leitura_salva.nota is not None:
+            self._historico_service.registrar_avaliacao(item, leitura_salva.nota)
+
+        return leitura_salva
 
     def listar_avaliacoes_livro(
         self,
