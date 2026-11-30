@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import AvaliacaoEstrelas from "../components/AvaliacaoEstrelas";
 import "./MinhaBiblioteca.css";
 
 const OPCOES_STATUS = [
@@ -32,6 +33,8 @@ function MinhaBiblioteca() {
   const [erro, setErro] = useState("");
   const [atualizandoId, setAtualizandoId] = useState(null);
   const [feedbackPorItem, setFeedbackPorItem] = useState({});
+  const [avaliandoId, setAvaliandoId] = useState(null);
+  const [feedbackAvaliacaoPorItem, setFeedbackAvaliacaoPorItem] = useState({});
 
   useEffect(() => {
     let ativo = true;
@@ -171,6 +174,76 @@ function MinhaBiblioteca() {
     }
   }
 
+  async function handleAvaliarLivro(itemId, nota) {
+    const token = sessionStorage.getItem("access_token");
+
+    if (!token) {
+      navigate("/login", { replace: true });
+      return;
+    }
+
+    setAvaliandoId(itemId);
+    setFeedbackAvaliacaoPorItem((anterior) => ({
+      ...anterior,
+      [itemId]: null,
+    }));
+
+    try {
+      const resposta = await fetch(
+        `http://127.0.0.1:8000/biblioteca/${itemId}/avaliacao`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ nota }),
+        }
+      );
+
+      if (resposta.status === 401) {
+        sessionStorage.removeItem("access_token");
+        navigate("/login", { replace: true });
+        return;
+      }
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(
+          typeof dados.detail === "string"
+            ? dados.detail
+            : "Não foi possível salvar sua avaliação."
+        );
+      }
+
+      setItens((anterior) =>
+        anterior.map((item) =>
+          item.id === itemId ? { ...item, nota: dados.nota } : item
+        )
+      );
+
+      setFeedbackAvaliacaoPorItem((anterior) => ({
+        ...anterior,
+        [itemId]: {
+          tipo: "sucesso",
+          texto: "Avaliação salva!",
+        },
+      }));
+    } catch (erroAvaliacao) {
+      setFeedbackAvaliacaoPorItem((anterior) => ({
+        ...anterior,
+        [itemId]: {
+          tipo: "erro",
+          texto:
+            erroAvaliacao.message || "Erro ao salvar avaliação do livro.",
+        },
+      }));
+    } finally {
+      setAvaliandoId(null);
+    }
+  }
+
   const totalLivros = itens.length;
   const rotuloTotal =
     totalLivros === 1 ? "1 livro" : `${totalLivros} livros`;
@@ -264,6 +337,8 @@ function MinhaBiblioteca() {
               const { livro } = item;
               const salvandoEste = atualizandoId === item.id;
               const feedback = feedbackPorItem[item.id];
+              const avaliandoEste = avaliandoId === item.id;
+              const feedbackAvaliacao = feedbackAvaliacaoPorItem[item.id];
               const classeBadge = `status-badge status-${item.status.toLowerCase()}`;
 
               return (
@@ -336,6 +411,42 @@ function MinhaBiblioteca() {
                       {!salvandoEste && feedback && (
                         <span className={`status-feedback ${feedback.tipo}`}>
                           {feedback.texto}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="biblioteca-avaliacao-controle">
+                      {item.status === "LIDO" ? (
+                        <>
+                          <span className="avaliacao-rotulo">Sua avaliação:</span>
+                          <AvaliacaoEstrelas
+                            nota={item.nota}
+                            desabilitado={avaliandoEste}
+                            onAvaliar={(novaNota) =>
+                              handleAvaliarLivro(item.id, novaNota)
+                            }
+                          />
+
+                          {avaliandoEste && (
+                            <span className="status-feedback salvando">
+                              Salvando...
+                            </span>
+                          )}
+
+                          {!avaliandoEste && feedbackAvaliacao && (
+                            <span
+                              className={`status-feedback ${feedbackAvaliacao.tipo}`}
+                            >
+                              {feedbackAvaliacao.texto}
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <span className="avaliacao-dica">
+                          Marque como &ldquo;Lido&rdquo; para avaliar este livro.
+                          {item.nota !== null && item.nota !== undefined
+                            ? ` (Nota registrada: ${item.nota.toFixed(1).replace(".", ",")} / 5)`
+                            : ""}
                         </span>
                       )}
                     </div>

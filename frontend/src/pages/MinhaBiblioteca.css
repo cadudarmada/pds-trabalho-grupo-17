@@ -250,6 +250,25 @@
   color: #b42318;
 }
 
+.biblioteca-avaliacao-controle {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.avaliacao-rotulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: #263b32;
+}
+
+.avaliacao-dica {
+  font-size: 12px;
+  color: #7c8c81;
+}
+
 .biblioteca-informacoes h3 {
   color: #263b32;
   font-size: 19px;
