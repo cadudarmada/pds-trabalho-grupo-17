@@ -20,6 +20,7 @@ function Cabecalho() {
 
       <nav className="navegacao">
         <Link to="/">Pesquisar livros</Link>
+        <Link to="/leitores">Leitores</Link>
 
         {autenticado ? (
           <>
