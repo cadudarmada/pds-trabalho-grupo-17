@@ -1,249 +1,455 @@
-
 .pagina-pesquisa {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 40px 32px;
-    text-align: left;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 44px 24px 64px;
 }
 
-.introducao-pesquisa {
-    padding: 30px;
-    background-color: #edf3ef;
-    border-radius: 10px;
-    margin-bottom: 36px;
+.introducao {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
 }
 
-.introducao-pesquisa h1 {
-    font-size: 34px;
-    margin: 0 0 12px;
-    letter-spacing: -0.8px;
+.introducao h1 {
+  margin: 0 0 10px;
+  color: #1f2937;
+  font-size: 36px;
 }
 
-.introducao-pesquisa p {
-    color: #65746a;
-    font-size: 15px;
-    margin-bottom: 22px;
+.introducao p {
+  margin: 0 0 26px;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+/* Barra de busca + dropdown de sugestões */
+.container-busca {
+  position: relative;
+  width: 100%;
 }
 
 .formulario-pesquisa {
-    display: flex;
-    gap: 10px;
+  display: flex;
+  gap: 10px;
 }
 
 .formulario-pesquisa input {
-    flex: 1;
-    min-width: 0;
-    padding: 13px 15px;
-    border: 1px solid #d5dfd8;
-    border-radius: 7px;
-    background-color: #ffffff;
-    color: #263b32;
-    outline: none;
+  flex: 1;
+  padding: 13px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 15px;
+  background-color: #ffffff;
+  color: #1f2937;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .formulario-pesquisa input:focus {
-    border-color: #397653;
+  border-color: #397653;
+  box-shadow: 0 0 0 3px rgba(57, 118, 83, 0.14);
 }
 
 .formulario-pesquisa button {
-    padding: 12px 22px;
-    border: none;
-    border-radius: 7px;
-    background-color: #397653;
-    color: #ffffff;
-    font-weight: 600;
-    cursor: pointer;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 9px;
+  background-color: #397653;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .formulario-pesquisa button:hover {
-    background-color: #2d6043;
+  background-color: #2d6043;
 }
 
 .formulario-pesquisa button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
-.secao-resultados h2 {
-    font-size: 23px;
-    margin-bottom: 22px;
+.dropdown-sugestoes {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid #d5dfd8;
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  z-index: 40;
+  text-align: left;
 }
 
-.lista-livros {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+.sugestao-estado {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #6b7280;
 }
 
-.livro-card {
-    display: flex;
-    gap: 20px;
-    padding: 18px;
-    background-color: #ffffff;
-    border: 1px solid #e3e9e5;
-    border-radius: 9px;
+.sugestao-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 1px solid #edf2ee;
+  background-color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
 }
 
-.livro-capa {
-    flex-shrink: 0;
-    width: 115px;
+.sugestao-item:last-child {
+  border-bottom: none;
 }
 
-.livro-capa img {
-    width: 100%;
-    height: 165px;
-    object-fit: cover;
-    border-radius: 4px;
+.sugestao-item:hover {
+  background-color: #f4f8f5;
 }
 
-.capa-indisponivel {
-    width: 100%;
-    height: 165px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #edf3ef;
-    color: #65746a;
-    font-size: 12px;
-    text-align: center;
+.sugestao-capa {
+  width: 34px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background-color: #e6eee9;
 }
 
-.livro-informacoes {
-    min-width: 0;
+.sugestao-sem-capa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #5c7568;
 }
 
-.livro-informacoes h3 {
-    color: #263b32;
-    font-size: 19px;
-    margin: 2px 0 8px;
+.sugestao-info {
+  flex: 1;
+  min-width: 0;
 }
 
-.livro-informacoes p {
-    color: #65746a;
-    font-size: 13px;
-    margin-bottom: 8px;
+.sugestao-info strong {
+  display: block;
+  font-size: 14px;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.livro-informacoes .livro-autores {
-    color: #397653;
-    font-weight: 600;
+.sugestao-info span {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.livro-informacoes .livro-descricao {
-    margin-top: 12px;
-    line-height: 1.5;
-    display: -webkit-box;
-    line-clamp: 4;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+.sugestao-tag-salvo {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: #e6f4ec;
+  color: #256442;
+  white-space: nowrap;
 }
 
-.mensagem-pesquisa,
 .mensagem-erro {
-    padding: 18px;
-    background-color: #ffffff;
-    border-radius: 8px;
-    color: #65746a;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: #fdecea;
+  color: #a6342a;
+  font-size: 14px;
 }
 
-.mensagem-erro {
-    color: #b42318;
+.mensagem-pesquisa {
+  text-align: center;
+  color: #6b7280;
+  font-size: 15px;
+  margin-top: 24px;
 }
 
-.livro-acoes {
-    margin-top: 14px;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+.dica-resultados {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #6b7280;
 }
 
-.botao-adicionar,
-.botao-adicionado {
-    padding: 9px 16px;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: 600;
-    border: none;
-    transition: background-color 0.2s, opacity 0.2s;
+/* Grade limpa de capas + título */
+.grade-pesquisa {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 22px 16px;
+}
+
+.capa-resultado-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.capa-resultado-moldura {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #e6eee9;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.capa-resultado-card:hover .capa-resultado-moldura {
+  transform: translateY(-4px);
+  border-color: #397653;
+  box-shadow: 0 10px 22px rgba(38, 59, 50, 0.18);
+}
+
+.capa-resultado-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.capa-resultado-vazia {
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(155deg, #263b32, #397653);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.capa-salvo-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #256442;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.capa-resultado-titulo {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Modal de detalhes do livro pesquisado */
+.modal-pesquisa-fundo {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-pesquisa-card {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 26px;
+  box-sizing: border-box;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.26);
+}
+
+.modal-pesquisa-fechar {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background-color: #f3f4f6;
+  color: #374151;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-pesquisa-fechar:hover {
+  background-color: #e5e7eb;
+}
+
+.modal-pesquisa-cabecalho {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.modal-pesquisa-capa {
+  width: 118px;
+  height: 176px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.modal-pesquisa-sem-capa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #edf3ef;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.modal-pesquisa-info {
+  flex: 1;
+  min-width: 0;
+  padding-right: 28px;
+}
+
+.modal-pesquisa-info h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  color: #1f2937;
+}
+
+.modal-pesquisa-autores {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #397653;
+}
+
+.modal-pesquisa-meta {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.modal-pesquisa-acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .botao-adicionar {
-    background-color: #397653;
-    color: #ffffff;
-    cursor: pointer;
+  display: inline-block;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #397653;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .botao-adicionar:hover {
-    background-color: #2d6043;
+  background-color: #2d6043;
 }
 
-.botao-adicionar:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
+.botao-adicionar.ja-adicionado {
+  background-color: #e6f4ec;
+  color: #256442;
+  cursor: default;
 }
 
-.botao-adicionado {
-    background-color: #edf3ef;
-    color: #2d6043;
-    border: 1px solid #c6dacd;
-    cursor: default;
+.link-minha-biblioteca {
+  font-size: 13px;
+  font-weight: 600;
+  color: #397653;
+  text-decoration: none;
 }
 
-.link-entrar-salvar {
-    color: #397653;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.link-entrar-salvar:hover {
-    text-decoration: underline;
+.link-minha-biblioteca:hover {
+  text-decoration: underline;
 }
 
 .feedback-livro {
-    font-size: 13px;
-    font-weight: 500;
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .feedback-livro.sucesso {
-    color: #2d6043;
+  color: #256442;
+}
+
+.feedback-livro.aviso {
+  color: #9a6700;
 }
 
 .feedback-livro.erro {
-    color: #b42318;
+  color: #a6342a;
+}
+
+.modal-pesquisa-sinopse {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+}
+
+.modal-pesquisa-sinopse h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #263b32;
+}
+
+.modal-pesquisa-sinopse p {
+  margin: 0;
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.6;
 }
 
 @media (max-width: 600px) {
-    .pagina-pesquisa {
-        padding: 24px 16px;
-    }
+  .formulario-pesquisa {
+    flex-direction: column;
+  }
 
-    .introducao-pesquisa {
-        padding: 20px;
-    }
-
-    .introducao-pesquisa h1 {
-        font-size: 27px;
-    }
-
-    .formulario-pesquisa {
-        flex-direction: column;
-    }
-
-    .livro-card {
-        gap: 12px;
-        padding: 12px;
-    }
-
-    .livro-capa {
-        width: 85px;
-    }
-
-    .livro-capa img,
-    .capa-indisponivel {
-        height: 125px;
-    }
+  .modal-pesquisa-cabecalho {
+    flex-direction: column;
+  }
 }

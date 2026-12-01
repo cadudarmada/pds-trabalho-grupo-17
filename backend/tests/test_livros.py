@@ -72,3 +72,25 @@ def test_pesquisar_livros_com_erro_na_api(client):
     assert resposta.json()["detail"] == (
         "Não foi possível conectar à Google Books API."
     )
+
+
+def test_pesquisar_livros_repassa_max_resultados(client):
+    recebido = {}
+
+    class FakeClientLimite:
+        def buscar_volumes(self, termo: str, max_resultados: int = 10) -> dict:
+            recebido["termo"] = termo
+            recebido["max_resultados"] = max_resultados
+            return {"total": 0, "livros": []}
+
+    app.dependency_overrides[get_google_books_client] = (
+        lambda: FakeClientLimite()
+    )
+
+    resposta = client.get(
+        "/livros/pesquisa",
+        params={"termo": "o nome", "max_resultados": 5},
+    )
+
+    assert resposta.status_code == 200
+    assert recebido == {"termo": "o nome", "max_resultados": 5}

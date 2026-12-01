@@ -17,10 +17,16 @@ def pesquisar_livros(
         min_length=2,
         description="Título ou autor do livro que deseja pesquisar",
     ),
+    max_resultados: int = Query(
+        default=12,
+        ge=1,
+        le=20,
+        description="Quantidade máxima de livros retornados",
+    ),
     livro_service: LivroService = Depends(get_livro_service),
 ):
     try:
-        return livro_service.pesquisar(termo)
+        return livro_service.pesquisar(termo, max_resultados=max_resultados)
     except ErroIntegracaoExternaError as erro:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
