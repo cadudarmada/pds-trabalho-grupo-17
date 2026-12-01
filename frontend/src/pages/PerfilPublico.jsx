@@ -38,6 +38,13 @@ function PerfilPublico() {
   const [itemSelecionado, setItemSelecionado] = useState(null);
   const [spoilersRevelados, setSpoilersRevelados] = useState(new Set());
 
+  const [editandoPerfil, setEditandoPerfil] = useState(false);
+  const [nomeEdicao, setNomeEdicao] = useState("");
+  const [usernameEdicao, setUsernameEdicao] = useState("");
+  const [fotoEdicao, setFotoEdicao] = useState("");
+  const [salvandoPerfil, setSalvandoPerfil] = useState(false);
+  const [erroEdicao, setErroEdicao] = useState("");
+
   useEffect(() => {
     let ativo = true;
 
@@ -91,22 +98,130 @@ function PerfilPublico() {
   }, [usuarioId]);
 
   useEffect(() => {
-    if (!itemSelecionado) {
+    if (!itemSelecionado && !editandoPerfil) {
       return undefined;
     }
 
     function handleTecla(evento) {
       if (evento.key === "Escape") {
         setItemSelecionado(null);
+        setEditandoPerfil(false);
       }
     }
 
     window.addEventListener("keydown", handleTecla);
     return () => window.removeEventListener("keydown", handleTecla);
-  }, [itemSelecionado]);
+  }, [itemSelecionado, editandoPerfil]);
 
   function handleRevelarSpoiler(resenhaId) {
     setSpoilersRevelados((anterior) => new Set(anterior).add(resenhaId));
+  }
+
+  function handleAbrirEdicaoPerfil() {
+    if (!perfil) {
+      return;
+    }
+    setNomeEdicao(perfil.nome || "");
+    setUsernameEdicao(perfil.username || "");
+    setFotoEdicao(perfil.foto_perfil || "");
+    setErroEdicao("");
+    setEditandoPerfil(true);
+  }
+
+  function handleSelecionarArquivoFoto(evento) {
+    const arquivo = evento.target.files?.[0];
+    if (!arquivo) {
+      return;
+    }
+
+    if (!arquivo.type.startsWith("image/")) {
+      setErroEdicao("Selecione um arquivo de imagem (PNG, JPG ou WebP).");
+      return;
+    }
+
+    setErroEdicao("");
+    const leitor = new FileReader();
+    leitor.onload = () => {
+      const imagem = new Image();
+      imagem.onload = () => {
+        const tamanho = 256;
+        const canvas = document.createElement("canvas");
+        canvas.width = tamanho;
+        canvas.height = tamanho;
+        const ctx = canvas.getContext("2d");
+
+        const menorLado = Math.min(imagem.width, imagem.height);
+        const origemX = (imagem.width - menorLado) / 2;
+        const origemY = (imagem.height - menorLado) / 2;
+        ctx.drawImage(
+          imagem,
+          origemX,
+          origemY,
+          menorLado,
+          menorLado,
+          0,
+          0,
+          tamanho,
+          tamanho
+        );
+
+        setFotoEdicao(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      imagem.src = leitor.result;
+    };
+    leitor.readAsDataURL(arquivo);
+  }
+
+  async function handleSalvarPerfil(evento) {
+    evento.preventDefault();
+    const token = sessionStorage.getItem("access_token");
+    if (!token) {
+      setErroEdicao("Faça login novamente para editar seu perfil.");
+      return;
+    }
+
+    setSalvandoPerfil(true);
+    setErroEdicao("");
+
+    try {
+      const resposta = await fetch(`${API_URL}/perfis/meu`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          nome: nomeEdicao.trim(),
+          username: usernameEdicao.trim() || null,
+          foto_perfil: fotoEdicao.trim() || null,
+        }),
+      });
+
+      const dados = await resposta.json();
+      if (!resposta.ok) {
+        throw new Error(
+          typeof dados.detail === "string"
+            ? dados.detail
+            : "Não foi possível atualizar o perfil."
+        );
+      }
+
+      setPerfil((anterior) =>
+        anterior
+          ? {
+              ...anterior,
+              nome: dados.nome,
+              username: dados.username,
+              foto_perfil: dados.foto_perfil,
+            }
+          : anterior
+      );
+      setEditandoPerfil(false);
+    } catch (erroSalvar) {
+      setErroEdicao(erroSalvar.message || "Erro ao salvar alterações.");
+    } finally {
+      setSalvandoPerfil(false);
+    }
   }
 
   if (carregando) {
@@ -150,6 +265,10 @@ function PerfilPublico() {
       ? biblioteca
       : biblioteca.filter((item) => item.status === filtroStatus);
 
+  const ehMeuPerfil =
+    Boolean(sessionStorage.getItem("access_token")) &&
+    String(perfil.id) === sessionStorage.getItem("usuario_id");
+
   return (
     <main className="pagina-perfil">
       <Link to="/leitores" className="link-voltar-leitores">
@@ -159,11 +278,33 @@ function PerfilPublico() {
       <section className="perfil-cabecalho">
         <div className="perfil-identidade">
           <div className="perfil-avatar" aria-hidden="true">
-            {obterIniciais(perfil.nome)}
+            {perfil.foto_perfil ? (
+              <img
+                src={perfil.foto_perfil}
+                alt={`Foto de ${perfil.nome}`}
+                className="perfil-avatar-imagem"
+              />
+            ) : (
+              obterIniciais(perfil.nome)
+            )}
           </div>
 
           <div>
-            <h1>{perfil.nome}</h1>
+            <div className="perfil-nome-linha">
+              <h1>{perfil.nome}</h1>
+              {ehMeuPerfil && (
+                <button
+                  type="button"
+                  className="botao-editar-perfil"
+                  onClick={handleAbrirEdicaoPerfil}
+                >
+                  Editar perfil
+                </button>
+              )}
+            </div>
+            {perfil.username && (
+              <p className="perfil-username">@{perfil.username}</p>
+            )}
             <p className="perfil-membro-desde">
               Leitor desde {formatarMesAno(perfil.data_criacao)}
             </p>
@@ -518,6 +659,135 @@ function PerfilPublico() {
                 )}
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {editandoPerfil && (
+        <div
+          className="modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Editar perfil"
+          onClick={() => setEditandoPerfil(false)}
+        >
+          <div
+            className="modal-conteudo modal-editar-perfil"
+            onClick={(evento) => evento.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="modal-fechar"
+              onClick={() => setEditandoPerfil(false)}
+              aria-label="Fechar edição de perfil"
+            >
+              ×
+            </button>
+
+            <h2 className="modal-editar-titulo">Editar perfil</h2>
+
+            {erroEdicao && <p className="mensagem-erro">{erroEdicao}</p>}
+
+            <form className="formulario-editar-perfil" onSubmit={handleSalvarPerfil}>
+              <div className="edicao-foto-bloco">
+                <div className="perfil-avatar" aria-hidden="true">
+                  {fotoEdicao ? (
+                    <img
+                      src={fotoEdicao}
+                      alt="Prévia da foto de perfil"
+                      className="perfil-avatar-imagem"
+                    />
+                  ) : (
+                    obterIniciais(nomeEdicao || perfil.nome)
+                  )}
+                </div>
+
+                <div className="edicao-foto-acoes">
+                  <label className="botao-escolher-foto">
+                    Escolher foto
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleSelecionarArquivoFoto}
+                    />
+                  </label>
+
+                  {fotoEdicao && (
+                    <button
+                      type="button"
+                      className="botao-remover-foto"
+                      onClick={() => setFotoEdicao("")}
+                    >
+                      Remover foto
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="campo-edicao">
+                <label htmlFor="editar-nome">Nome</label>
+                <input
+                  id="editar-nome"
+                  type="text"
+                  value={nomeEdicao}
+                  onChange={(e) => setNomeEdicao(e.target.value)}
+                  minLength={3}
+                  maxLength={100}
+                  required
+                />
+              </div>
+
+              <div className="campo-edicao">
+                <label htmlFor="editar-username">Nome de usuário (@)</label>
+                <div className="input-com-arroba">
+                  <span>@</span>
+                  <input
+                    id="editar-username"
+                    type="text"
+                    placeholder="seunome"
+                    value={usernameEdicao}
+                    onChange={(e) =>
+                      setUsernameEdicao(e.target.value.replace(/^@+/, ""))
+                    }
+                    maxLength={30}
+                  />
+                </div>
+                <small>
+                  Use de 3 a 30 caracteres: letras, números, ponto, hífen ou
+                  underline.
+                </small>
+              </div>
+
+              <div className="campo-edicao">
+                <label htmlFor="editar-foto-url">
+                  Ou cole o link de uma imagem (opcional)
+                </label>
+                <input
+                  id="editar-foto-url"
+                  type="url"
+                  placeholder="https://..."
+                  value={fotoEdicao.startsWith("data:") ? "" : fotoEdicao}
+                  onChange={(e) => setFotoEdicao(e.target.value)}
+                />
+              </div>
+
+              <div className="edicao-rodape">
+                <button
+                  type="button"
+                  className="botao-cancelar-edicao"
+                  onClick={() => setEditandoPerfil(false)}
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="botao-salvar-edicao"
+                  disabled={salvandoPerfil}
+                >
+                  {salvandoPerfil ? "Salvando..." : "Salvar alterações"}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

@@ -78,7 +78,7 @@ function Leitores() {
         <form className="formulario-leitores" onSubmit={handleSubmit}>
           <input
             type="text"
-            placeholder="Buscar leitor pelo nome..."
+            placeholder="Buscar leitor por nome ou @username..."
             value={termoInput}
             onChange={(evento) => setTermoInput(evento.target.value)}
           />
@@ -124,11 +124,22 @@ function Leitores() {
               <article className="leitor-card" key={leitor.id}>
                 <div className="leitor-cabecalho">
                   <div className="leitor-avatar" aria-hidden="true">
-                    {obterIniciais(leitor.nome)}
+                    {leitor.foto_perfil ? (
+                      <img
+                        src={leitor.foto_perfil}
+                        alt={`Foto de ${leitor.nome}`}
+                        className="leitor-avatar-imagem"
+                      />
+                    ) : (
+                      obterIniciais(leitor.nome)
+                    )}
                   </div>
 
                   <div className="leitor-identidade">
                     <h3>{leitor.nome}</h3>
+                    {leitor.username && (
+                      <span className="leitor-username">@{leitor.username}</span>
+                    )}
                     <span className="leitor-membro-desde">
                       Leitor desde {formatarMesAno(leitor.data_criacao)}
                     </span>

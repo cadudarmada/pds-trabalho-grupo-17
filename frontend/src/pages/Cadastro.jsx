@@ -5,6 +5,7 @@ import "./Cadastro.css";
 
 function Cadastro() {
   const [nome, setNome] = useState("");
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [mensagem, setMensagem] = useState("");
@@ -45,6 +46,7 @@ async function handleSubmit(event) {
         },
         body: JSON.stringify({
           nome: nome.trim(),
+          username: username.trim() || null,
           email: email.trim(),
           senha: senha,
         }),
@@ -90,6 +92,7 @@ async function handleSubmit(event) {
     setMensagem(`Conta criada com sucesso! Bem-vindo(a), ${dados.nome}.`);
 
     setNome("");
+    setUsername("");
     setEmail("");
     setSenha("");
 
@@ -130,6 +133,19 @@ async function handleSubmit(event) {
               required
               minLength={3}
               maxLength={100}
+            />
+          </div>
+
+          <div className="cadastro-campo">
+            <label htmlFor="username">Nome de usuário (opcional)</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Ex.: @seunome"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              maxLength={31}
             />
           </div>
 
