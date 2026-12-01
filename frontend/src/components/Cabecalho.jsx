@@ -48,8 +48,12 @@ function Cabecalho() {
 
   return (
     <header className="cabecalho">
-      <Link to={autenticado ? "/biblioteca" : "/"} className="logo">
-        Páginas
+      <Link
+        to={autenticado ? "/biblioteca" : "/"}
+        className="logo"
+        aria-label="Páginas - Início"
+      >
+        <img src="/principal.svg" alt="Páginas" className="logo-imagem" />
       </Link>
 
       <nav className="navegacao">

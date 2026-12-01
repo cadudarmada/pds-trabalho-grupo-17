@@ -59,6 +59,6 @@
 .avaliacao-valor {
   font-size: 13px;
   font-weight: 600;
-  color: #263b32;
+  color: var(--cor-tinta);
   min-width: 72px;
 }

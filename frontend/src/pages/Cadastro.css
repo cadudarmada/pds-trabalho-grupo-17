@@ -1,87 +1,102 @@
-
 .cadastro-container {
-  min-height: 100vh;
+  min-height: calc(100vh - 78px);
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #edf3ef;
-  font-family: Arial, sans-serif;
+  padding: 24px;
+  background-color: var(--cor-fundo);
 }
 
 .cadastro-card {
   width: 100%;
-  max-width: 400px;
-  padding: 32px;
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  max-width: 420px;
+  padding: 36px;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 27, 38, 0.06);
 }
 
 .cadastro-card h1 {
-  margin-bottom: 8px;
-  color: #292929;
+  margin: 0 0 8px;
+  font-size: 38px;
+  color: var(--cor-tinta);
 }
 
 .cadastro-card p {
-  margin-bottom: 24px;
-  color: #666;
+  margin: 0 0 24px;
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .cadastro-campo {
   display: flex;
   flex-direction: column;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .cadastro-campo label {
   margin-bottom: 6px;
-  font-weight: bold;
-  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-tinta);
 }
 
 .cadastro-campo input {
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: 11px 13px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background-color: var(--cor-fundo);
+  color: var(--cor-tinta);
   font-size: 14px;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .cadastro-campo input:focus {
   outline: none;
-  border-color: #65745b;
+  border-color: var(--cor-azul-sobreposto);
+  background-color: var(--cor-superficie);
 }
 
 .cadastro-card button {
   width: 100%;
   padding: 12px;
+  margin-top: 6px;
   border: none;
-  border-radius: 6px;
-  background-color: #65745b;
-  color: white;
-  font-size: 16px;
+  border-radius: 8px;
+  background-color: var(--cor-tinta);
+  color: var(--cor-fundo);
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .cadastro-card button:hover {
-  background-color: #4f5c47;
+  background-color: var(--cor-tinta-hover);
 }
 
+.cadastro-card a {
+  color: var(--cor-tinta);
+  font-weight: 600;
+}
 
 .mensagem {
   padding: 12px;
   margin-bottom: 18px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 14px;
 }
 
 .mensagem.erro {
   background-color: #fde8e8;
-  color: #b42318;
+  color: #a6342a;
   border: 1px solid #f5c2c0;
 }
 
 .mensagem.sucesso {
-  background-color: #e7f5e9;
-  color: #237a38;
-  border: 1px solid #b7dfbd;
+  background-color: var(--cor-azul-suave);
+  color: var(--cor-tinta);
+  border: 1px solid var(--cor-azul);
 }

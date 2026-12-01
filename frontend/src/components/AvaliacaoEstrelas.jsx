@@ -42,7 +42,7 @@ function AvaliacaoEstrelas({ nota, desabilitado = false, onAvaliar }) {
           const tipo = obterTipoPreenchimento(indice);
           const gradienteId = `${idBase}-meia-${indice}`;
 
-          let corPreenchimento = "#e2e8e4";
+          let corPreenchimento = "#d7dfe8";
           if (tipo === "cheia") {
             corPreenchimento = "#d99b26";
           } else if (tipo === "meia") {
@@ -60,14 +60,14 @@ function AvaliacaoEstrelas({ nota, desabilitado = false, onAvaliar }) {
                   <defs>
                     <linearGradient id={gradienteId} x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="50%" stopColor="#d99b26" />
-                      <stop offset="50%" stopColor="#e2e8e4" />
+                      <stop offset="50%" stopColor="#d7dfe8" />
                     </linearGradient>
                   </defs>
                 )}
                 <path
                   d="M12 2.25l2.92 5.92 6.53.95-4.72 4.6 1.11 6.51L12 17.15l-5.84 3.08 1.11-6.51-4.72-4.6 6.53-.95L12 2.25z"
                   fill={corPreenchimento}
-                  stroke={tipo === "vazia" ? "#c2cdc6" : "#c4881b"}
+                  stroke={tipo === "vazia" ? "#9dabbf" : "#c4881b"}
                   strokeWidth="1.2"
                   strokeLinejoin="round"
                 />

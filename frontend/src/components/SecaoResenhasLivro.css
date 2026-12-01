@@ -1,39 +1,38 @@
 .secao-resenhas {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid #edf2ee;
+  border-top: 1px solid var(--cor-borda-suave);
 }
 
 .resenha-destaque-card {
   margin-bottom: 10px;
   padding: 12px 14px;
-  background-color: #f8faf9;
-  border-left: 3px solid #397653;
+  background-color: var(--cor-fundo);
+  border-left: 3px solid var(--cor-azul-sobreposto);
   border-radius: 0 8px 8px 0;
 }
 
 .resenha-rotulo-destaque {
   font-size: 12px;
   font-weight: 700;
-  color: #263b32;
+  color: var(--cor-tinta);
 }
 
 .botao-toggle-resenhas {
-  padding: 6px 14px;
-  border: 1px solid #d5dfd8;
+  padding: 7px 14px;
+  border: 1px solid var(--cor-azul);
   border-radius: 7px;
-  background-color: #ffffff;
-  color: #263b32;
+  background-color: var(--cor-superficie);
+  color: var(--cor-tinta);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
 .botao-toggle-resenhas:hover {
-  border-color: #397653;
-  color: #397653;
-  background-color: #edf3ef;
+  border-color: var(--cor-azul-sobreposto);
+  background-color: var(--cor-azul-suave);
 }
 
 .resenhas-conteudo {
@@ -50,7 +49,7 @@
 }
 
 .resenha-mensagem.sucesso {
-  color: #2d6043;
+  color: var(--cor-azul-texto);
 }
 
 .resenha-mensagem.erro {
@@ -61,7 +60,7 @@
 .resenha-estado {
   margin: 0;
   font-size: 13px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
 }
 
 .resenha-formulario,
@@ -74,17 +73,17 @@
 .resenha-formulario label {
   font-size: 13px;
   font-weight: 600;
-  color: #263b32;
+  color: var(--cor-tinta);
 }
 
 .resenha-formulario textarea,
 .resenha-edicao textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #d5dfd8;
+  border: 1px solid var(--cor-borda);
   border-radius: 7px;
-  background-color: #f8faf9;
-  color: #263b32;
+  background-color: var(--cor-fundo);
+  color: var(--cor-tinta);
   font-size: 13px;
   line-height: 1.5;
   resize: vertical;
@@ -93,8 +92,8 @@
 
 .resenha-formulario textarea:focus,
 .resenha-edicao textarea:focus {
-  border-color: #397653;
-  background-color: #ffffff;
+  border-color: var(--cor-azul-sobreposto);
+  background-color: var(--cor-superficie);
 }
 
 .resenha-formulario-rodape {
@@ -111,7 +110,7 @@
   gap: 6px;
   font-size: 13px;
   font-weight: 500;
-  color: #374151;
+  color: var(--cor-texto);
   cursor: pointer;
 }
 
@@ -123,22 +122,23 @@
 
 .contador-caracteres {
   font-size: 12px;
-  color: #7c8c81;
+  color: var(--cor-texto-suave);
 }
 
 .botao-publicar-resenha {
-  padding: 8px 14px;
+  padding: 8px 15px;
   border: none;
   border-radius: 7px;
-  background-color: #397653;
-  color: #ffffff;
+  background-color: var(--cor-tinta);
+  color: var(--cor-fundo);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .botao-publicar-resenha:hover {
-  background-color: #2d6043;
+  background-color: var(--cor-tinta-hover);
 }
 
 .botao-publicar-resenha:disabled {
@@ -148,10 +148,10 @@
 
 .botao-secundario {
   padding: 7px 12px;
-  border: 1px solid #d5dfd8;
+  border: 1px solid var(--cor-borda);
   border-radius: 7px;
-  background-color: #ffffff;
-  color: #374151;
+  background-color: var(--cor-superficie);
+  color: var(--cor-tinta);
   font-size: 13px;
   cursor: pointer;
 }
@@ -164,8 +164,8 @@
 
 .resenha-item {
   padding: 12px 14px;
-  background-color: #f8faf9;
-  border: 1px solid #e3e9e5;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda-suave);
   border-radius: 8px;
 }
 
@@ -179,7 +179,7 @@
 
 .resenha-data {
   font-size: 12px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
 }
 
 .resenha-nota {
@@ -199,7 +199,7 @@
 
 .resenha-texto {
   margin: 0 0 8px;
-  color: #263b32;
+  color: var(--cor-texto);
   font-size: 13px;
   line-height: 1.55;
   white-space: pre-wrap;
@@ -211,7 +211,7 @@
   gap: 10px;
   margin-bottom: 8px;
   font-size: 13px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
   font-style: italic;
 }
 
@@ -225,7 +225,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: #397653;
+  color: var(--cor-tinta);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;

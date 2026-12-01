@@ -8,19 +8,21 @@
 
 .introducao-leitores {
   padding: 30px;
-  background-color: #edf3ef;
-  border-radius: 10px;
+  background-color: var(--cor-azul-suave);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
   margin-bottom: 36px;
 }
 
 .introducao-leitores h1 {
-  font-size: 34px;
+  font-size: 40px;
   margin: 0 0 10px;
-  letter-spacing: -0.8px;
+  line-height: 1.05;
+  color: var(--cor-tinta);
 }
 
 .introducao-leitores p {
-  color: #65746a;
+  color: var(--cor-texto-suave);
   font-size: 15px;
   margin: 0 0 22px;
 }
@@ -34,44 +36,46 @@
   flex: 1;
   min-width: 0;
   padding: 13px 15px;
-  border: 1px solid #d5dfd8;
-  border-radius: 7px;
-  background-color: #ffffff;
-  color: #263b32;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background-color: var(--cor-superficie);
+  color: var(--cor-tinta);
   outline: none;
 }
 
 .formulario-leitores input:focus {
-  border-color: #397653;
+  border-color: var(--cor-azul-sobreposto);
 }
 
 .formulario-leitores button {
   padding: 12px 22px;
   border: none;
-  border-radius: 7px;
-  background-color: #397653;
-  color: #ffffff;
+  border-radius: 8px;
+  background-color: var(--cor-tinta);
+  color: var(--cor-fundo);
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .formulario-leitores button:hover {
-  background-color: #2d6043;
+  background-color: var(--cor-tinta-hover);
 }
 
 .formulario-leitores .botao-limpar-busca {
-  background-color: #ffffff;
-  color: #374151;
-  border: 1px solid #d5dfd8;
+  background-color: var(--cor-superficie);
+  color: var(--cor-tinta);
+  border: 1px solid var(--cor-azul);
 }
 
 .formulario-leitores .botao-limpar-busca:hover {
-  background-color: #f3f6f4;
+  background-color: var(--cor-fundo);
 }
 
 .secao-leitores h2 {
-  font-size: 23px;
+  font-size: 28px;
   margin: 0 0 22px;
+  color: var(--cor-tinta);
 }
 
 .grade-leitores {
@@ -86,15 +90,15 @@
   justify-content: space-between;
   gap: 18px;
   padding: 20px;
-  background-color: #ffffff;
-  border: 1px solid #e3e9e5;
-  border-radius: 10px;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: 12px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .leitor-card:hover {
-  border-color: #c5d6cb;
-  box-shadow: 0 4px 14px rgba(38, 59, 50, 0.06);
+  border-color: var(--cor-azul);
+  box-shadow: 0 6px 18px rgba(0, 27, 38, 0.07);
 }
 
 .leitor-cabecalho {
@@ -109,8 +113,8 @@
   height: 48px;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #263b32;
-  color: #ffffff;
+  background-color: #6b7f98;
+  color: var(--cor-fundo);
   font-size: 16px;
   font-weight: 700;
   display: flex;
@@ -133,7 +137,7 @@
 .leitor-identidade h3 {
   margin: 0 0 2px;
   font-size: 17px;
-  color: #263b32;
+  color: var(--cor-tinta);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -143,13 +147,13 @@
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: #397653;
+  color: #46617a;
   margin-bottom: 2px;
 }
 
 .leitor-membro-desde {
   font-size: 12px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
 }
 
 .leitor-metricas {
@@ -157,29 +161,29 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   padding: 12px 0;
-  border-top: 1px solid #edf2ee;
-  border-bottom: 1px solid #edf2ee;
+  border-top: 1px solid var(--cor-borda-suave);
+  border-bottom: 1px solid var(--cor-borda-suave);
   text-align: center;
 }
 
 .leitor-metrica strong {
   display: block;
   font-size: 18px;
-  color: #263b32;
+  color: var(--cor-tinta);
 }
 
 .leitor-metrica span {
   font-size: 12px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
 }
 
 .botao-ver-perfil {
   display: block;
   text-align: center;
   padding: 10px 14px;
-  border-radius: 7px;
-  background-color: #edf3ef;
-  color: #2d6043;
+  border-radius: 8px;
+  background-color: var(--cor-azul-suave);
+  color: var(--cor-tinta);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -187,35 +191,30 @@
 }
 
 .botao-ver-perfil:hover {
-  background-color: #397653;
-  color: #ffffff;
+  background-color: var(--cor-tinta);
+  color: var(--cor-fundo);
 }
 
 .mensagem-leitores,
 .leitores-vazio {
   padding: 24px;
-  background-color: #ffffff;
-  border: 1px solid #e3e9e5;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
   border-radius: 10px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
   text-align: center;
 }
 
-.leitores-vazio p {
-  margin: 0;
+.mensagem-erro {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: #fdecea;
+  color: #a6342a;
 }
 
 @media (max-width: 600px) {
   .pagina-leitores {
     padding: 24px 16px;
-  }
-
-  .introducao-leitores {
-    padding: 20px;
-  }
-
-  .introducao-leitores h1 {
-    font-size: 27px;
   }
 
   .formulario-leitores {

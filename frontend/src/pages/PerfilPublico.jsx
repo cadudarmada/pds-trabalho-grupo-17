@@ -672,7 +672,7 @@ function PerfilPublico() {
           onClick={() => setEditandoPerfil(false)}
         >
           <div
-            className="modal-conteudo modal-editar-perfil"
+            className="modal-livro modal-editar-perfil"
             onClick={(evento) => evento.stopPropagation()}
           >
             <button

@@ -1,8 +1,40 @@
+@font-face {
+  font-family: "Apple Garamond";
+  src: url("/fonts/AppleGaramond-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Apple Garamond";
+  src: url("/fonts/AppleGaramond-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
 
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #263b32;
-  background-color: #f8faf9;
+  --cor-fundo: #faf9f5;
+  --cor-superficie: #ffffff;
+  --cor-superficie-suave: #f2f4f7;
+  --cor-azul: #afbed3;
+  --cor-azul-sobreposto: #9dabbf;
+  --cor-azul-suave: #eaeff6;
+  --cor-azul-texto: #4a627a;
+  --cor-tinta: #162230;
+  --cor-tinta-hover: #25364a;
+  --cor-texto: #27323f;
+  --cor-texto-suave: #667382;
+  --cor-borda: #d7dfe8;
+  --cor-borda-suave: #e7ecf2;
+
+  --fonte-titulo: "Apple Garamond", "EB Garamond", Georgia, serif;
+  --fonte-corpo: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-family: var(--fonte-corpo);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -17,6 +49,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
 }
 
 #root {
@@ -25,13 +59,19 @@ body {
 }
 
 h1,
-h2,
+h2 {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  color: var(--cor-tinta);
+}
+
 h3 {
-  color: #263b32;
+  color: var(--cor-tinta);
 }
 
 button,
 input,
-textarea {
-  font: inherit;
+textarea,
+select {
+  font-family: var(--fonte-corpo);
 }

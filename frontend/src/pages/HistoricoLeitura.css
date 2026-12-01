@@ -15,13 +15,14 @@
 
 .cabecalho-historico h1 {
   margin: 0 0 8px;
-  color: #1f2937;
-  font-size: 32px;
+  color: var(--cor-tinta);
+  font-size: 40px;
+  line-height: 1.05;
 }
 
 .cabecalho-historico p {
   margin: 0;
-  color: #6b7280;
+  color: var(--cor-texto-suave);
   font-size: 15px;
   max-width: 580px;
 }
@@ -31,8 +32,8 @@
   padding: 10px 18px;
   border: none;
   border-radius: 8px;
-  background-color: #397653;
-  color: #ffffff;
+  background-color: var(--cor-tinta);
+  color: var(--cor-fundo);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -41,7 +42,7 @@
 }
 
 .botao-ir-biblioteca:hover {
-  background-color: #2d6043;
+  background-color: var(--cor-tinta-hover);
 }
 
 .filtros-historico {
@@ -53,10 +54,10 @@
 
 .filtro-historico-botao {
   padding: 8px 15px;
-  border: 1px solid #d5dfd8;
+  border: 1px solid var(--cor-borda);
   border-radius: 999px;
-  background-color: #ffffff;
-  color: #374151;
+  background-color: var(--cor-superficie);
+  color: var(--cor-tinta);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -64,14 +65,14 @@
 }
 
 .filtro-historico-botao:hover {
-  border-color: #397653;
-  color: #397653;
+  border-color: var(--cor-azul-sobreposto);
+  background-color: var(--cor-azul-suave);
 }
 
 .filtro-historico-botao.ativo {
-  background-color: #397653;
-  border-color: #397653;
-  color: #ffffff;
+  background-color: var(--cor-tinta);
+  border-color: var(--cor-tinta);
+  color: var(--cor-fundo);
 }
 
 .mensagem-historico-erro {
@@ -85,28 +86,28 @@
 
 .mensagem-historico-estado {
   text-align: center;
-  color: #6b7280;
+  color: var(--cor-texto-suave);
   margin: 32px 0;
 }
 
 .historico-vazio {
   text-align: center;
   padding: 48px 24px;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
   border-radius: 12px;
 }
 
 .historico-vazio h2 {
   margin: 0 0 8px;
-  color: #1f2937;
-  font-size: 20px;
+  color: var(--cor-tinta);
+  font-size: 28px;
 }
 
 .historico-vazio p {
   margin: 0 auto 20px;
   max-width: 460px;
-  color: #6b7280;
+  color: var(--cor-texto-suave);
   font-size: 14px;
 }
 
@@ -122,19 +123,18 @@
   justify-content: space-between;
   padding-bottom: 10px;
   margin-bottom: 12px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--cor-borda);
 }
 
 .grupo-mes-cabecalho h2 {
   margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  color: #263b32;
+  font-size: 26px;
+  color: var(--cor-tinta);
 }
 
 .grupo-mes-cabecalho span {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--cor-texto-suave);
 }
 
 .lista-diario {
@@ -152,15 +152,15 @@
   align-items: center;
   gap: 16px;
   padding: 12px 16px;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-suave);
   border-radius: 10px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .item-diario:hover {
-  border-color: #c7d9ce;
-  box-shadow: 0 4px 12px rgba(38, 59, 50, 0.06);
+  border-color: var(--cor-azul);
+  box-shadow: 0 4px 12px rgba(0, 27, 38, 0.06);
 }
 
 .diario-data {
@@ -170,8 +170,8 @@
   justify-content: center;
   padding: 6px 4px;
   border-radius: 8px;
-  background-color: #f4f7f5;
-  color: #263b32;
+  background-color: var(--cor-azul-suave);
+  color: var(--cor-tinta);
 }
 
 .diario-dia {
@@ -184,7 +184,7 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #5c7568;
+  color: var(--cor-texto-suave);
 }
 
 .diario-capa {
@@ -192,7 +192,7 @@
   height: 68px;
   object-fit: cover;
   border-radius: 5px;
-  background-color: #edf3ef;
+  background-color: var(--cor-azul-suave);
   flex-shrink: 0;
 }
 
@@ -202,7 +202,7 @@
   justify-content: center;
   text-align: center;
   font-size: 10px;
-  color: #6b7280;
+  color: var(--cor-texto-suave);
   padding: 4px;
   box-sizing: border-box;
 }
@@ -222,13 +222,13 @@
 .diario-titulo-linha h3 {
   margin: 0;
   font-size: 16px;
-  color: #1f2937;
+  color: var(--cor-tinta);
 }
 
 .diario-autores {
   margin: 0 0 6px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--cor-texto-suave);
 }
 
 .diario-acao {
@@ -237,11 +237,11 @@
   gap: 8px;
   flex-wrap: wrap;
   font-size: 14px;
-  color: #374151;
+  color: var(--cor-texto);
 }
 
 .diario-estrelas {
-  color: #d99b00;
+  color: #c88a00;
   font-size: 15px;
   letter-spacing: 1px;
 }
@@ -257,28 +257,28 @@
 }
 
 .badge-evento.tipo-adicionado {
-  background-color: #e8f1fb;
-  color: #1f538d;
+  background-color: var(--cor-azul-suave);
+  color: var(--cor-tinta);
 }
 
 .badge-evento.tipo-status_alterado {
-  background-color: #e6f4ec;
-  color: #256442;
+  background-color: var(--cor-azul);
+  color: var(--cor-tinta);
 }
 
 .badge-evento.tipo-avaliado {
   background-color: #fef5d7;
-  color: #9a6700;
+  color: #8a5a00;
 }
 
 .badge-evento.tipo-resenhado {
-  background-color: #f3e8ff;
-  color: #6b21a8;
+  background-color: var(--cor-tinta);
+  color: var(--cor-fundo);
 }
 
 .diario-hora {
   font-size: 12px;
-  color: #9ca3af;
+  color: #7c8f9b;
   white-space: nowrap;
 }
 

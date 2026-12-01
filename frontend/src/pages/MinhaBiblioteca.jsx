@@ -577,21 +577,27 @@ function MinhaBiblioteca() {
                 <span className="controle-rotulo">Sua avaliação</span>
 
                 <AvaliacaoEstrelas
-                  valor={itemSelecionado.nota}
+                  nota={itemSelecionado.nota}
                   desabilitado={
                     itemSelecionado.status !== "LIDO" ||
                     avaliandoId === itemSelecionado.id
                   }
-                  salvando={avaliandoId === itemSelecionado.id}
-                  mensagemAjuda={
-                    itemSelecionado.status !== "LIDO"
-                      ? 'Marque como "Lido" para avaliar.'
-                      : ""
-                  }
-                  onSelecionar={(nota) =>
+                  onAvaliar={(nota) =>
                     handleAvaliarLivro(itemSelecionado.id, nota)
                   }
                 />
+
+                {itemSelecionado.status !== "LIDO" && (
+                  <span className="feedback-inline">
+                    Marque como "Lido" para avaliar.
+                  </span>
+                )}
+
+                {avaliandoId === itemSelecionado.id && (
+                  <span className="feedback-inline salvando">
+                    Salvando avaliação...
+                  </span>
+                )}
 
                 {feedbackAvaliacao && (
                   <span className={`feedback-inline ${feedbackAvaliacao.tipo}`}>

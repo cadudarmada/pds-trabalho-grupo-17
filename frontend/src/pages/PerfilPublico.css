@@ -9,7 +9,7 @@
 .link-voltar-leitores {
   display: inline-block;
   margin-bottom: 18px;
-  color: #397653;
+  color: var(--cor-tinta);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -26,8 +26,9 @@
   flex-wrap: wrap;
   gap: 24px;
   padding: 28px 30px;
-  background-color: #edf3ef;
-  border-radius: 12px;
+  background-color: var(--cor-azul-suave);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
   margin-bottom: 32px;
 }
 
@@ -39,18 +40,19 @@
 
 .perfil-avatar {
   flex-shrink: 0;
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #263b32;
-  color: #ffffff;
+  background-color: #6b7f98;
+  color: var(--cor-fundo);
   font-size: 24px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   letter-spacing: 0.6px;
+  border: 2px solid var(--cor-superficie);
 }
 
 .perfil-avatar-imagem {
@@ -69,33 +71,33 @@
 
 .perfil-identidade h1 {
   margin: 0 0 2px;
-  font-size: 30px;
-  letter-spacing: -0.6px;
+  font-size: 38px;
+  line-height: 1.05;
+  color: var(--cor-tinta);
 }
 
 .perfil-username {
   margin: 0 0 4px;
   font-size: 14px;
   font-weight: 600;
-  color: #397653;
+  color: #46617a;
 }
 
 .botao-editar-perfil {
   padding: 6px 13px;
-  border: 1px solid #c2d4c9;
+  border: 1px solid var(--cor-azul-sobreposto);
   border-radius: 7px;
-  background-color: #ffffff;
-  color: #263b32;
+  background-color: var(--cor-superficie);
+  color: var(--cor-tinta);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .botao-editar-perfil:hover {
-  border-color: #397653;
-  color: #397653;
-  background-color: #f6faf7;
+  border-color: var(--cor-tinta);
+  background-color: var(--cor-fundo);
 }
 
 .modal-editar-perfil {
@@ -104,8 +106,8 @@
 
 .modal-editar-titulo {
   margin: 0 0 18px;
-  font-size: 22px;
-  color: #1f2937;
+  font-size: 30px;
+  color: var(--cor-tinta);
 }
 
 .formulario-editar-perfil {
@@ -131,15 +133,15 @@
   display: inline-block;
   padding: 8px 14px;
   border-radius: 7px;
-  background-color: #edf3ef;
-  color: #263b32;
+  background-color: var(--cor-azul-suave);
+  color: var(--cor-tinta);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .botao-escolher-foto:hover {
-  background-color: #dce8e0;
+  background-color: var(--cor-azul);
 }
 
 .botao-escolher-foto input {
@@ -150,7 +152,7 @@
   padding: 8px 12px;
   border: 1px solid #e5c6c3;
   border-radius: 7px;
-  background-color: #ffffff;
+  background-color: var(--cor-superficie);
   color: #a6342a;
   font-size: 13px;
   font-weight: 500;
@@ -166,44 +168,52 @@
 .campo-edicao label {
   font-size: 13px;
   font-weight: 600;
-  color: #374151;
+  color: var(--cor-tinta);
 }
 
 .campo-edicao input {
   padding: 9px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--cor-borda);
   border-radius: 7px;
   font-size: 14px;
-  color: #1f2937;
+  color: var(--cor-tinta);
+  background-color: var(--cor-fundo);
+}
+
+.campo-edicao input:focus {
+  outline: none;
+  border-color: var(--cor-azul-sobreposto);
+  background-color: var(--cor-superficie);
 }
 
 .campo-edicao small {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--cor-texto-suave);
 }
 
 .input-com-arroba {
   display: flex;
   align-items: center;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--cor-borda);
   border-radius: 7px;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: var(--cor-superficie);
 }
 
 .input-com-arroba span {
   padding: 9px 10px 9px 12px;
-  background-color: #f4f7f5;
-  color: #5c7568;
+  background-color: var(--cor-azul-suave);
+  color: var(--cor-tinta);
   font-weight: 700;
   font-size: 14px;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid var(--cor-borda);
 }
 
 .input-com-arroba input {
   flex: 1;
   border: none;
   outline: none;
+  background-color: transparent;
 }
 
 .edicao-rodape {
@@ -215,10 +225,10 @@
 
 .botao-cancelar-edicao {
   padding: 9px 16px;
-  border: 1px solid #d5dfd8;
+  border: 1px solid var(--cor-borda);
   border-radius: 7px;
-  background-color: #ffffff;
-  color: #374151;
+  background-color: var(--cor-superficie);
+  color: var(--cor-tinta);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -228,15 +238,15 @@
   padding: 9px 18px;
   border: none;
   border-radius: 7px;
-  background-color: #397653;
-  color: #ffffff;
+  background-color: var(--cor-tinta);
+  color: var(--cor-fundo);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .botao-salvar-edicao:hover {
-  background-color: #2d6043;
+  background-color: var(--cor-tinta-hover);
 }
 
 .botao-salvar-edicao:disabled {
@@ -247,7 +257,7 @@
 .perfil-membro-desde {
   margin: 0;
   font-size: 14px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
 }
 
 .perfil-estatisticas {
@@ -264,12 +274,12 @@
 .estatistica-item strong {
   display: block;
   font-size: 20px;
-  color: #263b32;
+  color: var(--cor-tinta);
 }
 
 .estatistica-item span {
   font-size: 12px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
   text-transform: uppercase;
   letter-spacing: 0.4px;
 }
@@ -284,20 +294,19 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #e3e9e5;
+  border-bottom: 1px solid var(--cor-borda);
   margin-bottom: 18px;
 }
 
 .perfil-secao-titulo h2 {
   margin: 0;
-  font-size: 18px;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
+  font-size: 26px;
+  color: var(--cor-tinta);
 }
 
 .perfil-secao-titulo span {
   font-size: 13px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
 }
 
 .grade-destaques {
@@ -333,14 +342,14 @@
   aspect-ratio: 2 / 3;
   border-radius: 7px;
   overflow: hidden;
-  background-color: #edf3ef;
-  border: 1px solid #dce5df;
-  box-shadow: 0 3px 10px rgba(38, 59, 50, 0.08);
+  background-color: var(--cor-azul-suave);
+  border: 1px solid var(--cor-borda);
+  box-shadow: 0 3px 10px rgba(0, 27, 38, 0.08);
 }
 
 .poster-card:hover .poster-capa {
-  border-color: #397653;
-  box-shadow: 0 6px 16px rgba(38, 59, 50, 0.14);
+  border-color: var(--cor-azul-sobreposto);
+  box-shadow: 0 6px 16px rgba(0, 27, 38, 0.16);
 }
 
 .poster-capa img {
@@ -360,8 +369,8 @@
   text-align: center;
   font-size: 12px;
   font-weight: 600;
-  color: #65746a;
-  background-color: #edf3ef;
+  color: var(--cor-fundo);
+  background: linear-gradient(155deg, #25364a, #6e839d);
 }
 
 .poster-status {
@@ -387,7 +396,7 @@
   overflow: hidden;
   font-size: 13px;
   font-weight: 600;
-  color: #263b32;
+  color: var(--cor-tinta);
   margin-bottom: 4px;
 }
 
@@ -399,7 +408,7 @@
 }
 
 .poster-estrelas {
-  color: #d99b26;
+  color: #c88a00;
   font-size: 14px;
   letter-spacing: 0.5px;
   font-weight: 700;
@@ -407,7 +416,7 @@
 
 .poster-sem-nota {
   font-size: 11px;
-  color: #7c8c81;
+  color: var(--cor-texto-suave);
 }
 
 .poster-tem-resenha {
@@ -415,14 +424,14 @@
   font-weight: 600;
   padding: 2px 6px;
   border-radius: 4px;
-  background-color: #edf3ef;
-  color: #2d6043;
+  background-color: var(--cor-azul-suave);
+  color: var(--cor-tinta);
 }
 
 .perfil-abas {
   display: flex;
   gap: 8px;
-  border-bottom: 1px solid #e3e9e5;
+  border-bottom: 1px solid var(--cor-borda);
   margin-bottom: 18px;
 }
 
@@ -431,15 +440,15 @@
   border: none;
   border-bottom: 2px solid transparent;
   background: transparent;
-  color: #65746a;
+  color: var(--cor-texto-suave);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .perfil-aba.ativa {
-  color: #263b32;
-  border-bottom-color: #397653;
+  color: var(--cor-tinta);
+  border-bottom-color: var(--cor-azul-sobreposto);
 }
 
 .perfil-filtros {
@@ -451,19 +460,20 @@
 
 .perfil-filtro {
   padding: 7px 14px;
-  border: 1px solid #d5dfd8;
+  border: 1px solid var(--cor-borda);
   border-radius: 999px;
-  background-color: #ffffff;
-  color: #374151;
+  background-color: var(--cor-superficie);
+  color: var(--cor-tinta);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
 }
 
 .perfil-filtro.ativo {
-  background-color: #397653;
-  border-color: #397653;
-  color: #ffffff;
+  background-color: var(--cor-azul);
+  border-color: var(--cor-azul-sobreposto);
+  color: var(--cor-tinta);
+  font-weight: 600;
 }
 
 .perfil-lista-resenhas {
@@ -476,8 +486,8 @@
   display: flex;
   gap: 18px;
   padding: 18px;
-  background-color: #ffffff;
-  border: 1px solid #e3e9e5;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-suave);
   border-radius: 10px;
 }
 
@@ -498,8 +508,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #edf3ef;
-  color: #65746a;
+  background-color: var(--cor-azul-suave);
+  color: var(--cor-texto-suave);
   font-size: 11px;
   text-align: center;
 }
@@ -521,7 +531,7 @@
 .perfil-resenha-topo h3 {
   margin: 0;
   font-size: 17px;
-  color: #263b32;
+  color: var(--cor-tinta);
 }
 
 .perfil-resenha-meta {
@@ -529,7 +539,7 @@
   align-items: center;
   gap: 10px;
   font-size: 12px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
   margin-bottom: 10px;
 }
 
@@ -546,7 +556,7 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
-  color: #263b32;
+  color: var(--cor-texto);
   white-space: pre-wrap;
 }
 
@@ -555,7 +565,7 @@
   align-items: center;
   gap: 10px;
   font-size: 13px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
   font-style: italic;
 }
 
@@ -563,7 +573,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: #397653;
+  color: var(--cor-tinta);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -576,10 +586,10 @@
 .perfil-mensagem,
 .perfil-vazio {
   padding: 30px;
-  background-color: #ffffff;
-  border: 1px solid #e3e9e5;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
   border-radius: 10px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
   text-align: center;
 }
 
@@ -594,7 +604,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(20, 32, 26, 0.55);
+  background-color: rgba(0, 27, 38, 0.56);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -608,10 +618,11 @@
   max-width: 680px;
   max-height: 88vh;
   overflow-y: auto;
-  background-color: #ffffff;
-  border-radius: 12px;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
   padding: 26px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 18px 40px rgba(0, 27, 38, 0.25);
 }
 
 .modal-fechar {
@@ -622,15 +633,15 @@
   height: 32px;
   border: none;
   border-radius: 50%;
-  background-color: #edf3ef;
-  color: #263b32;
+  background-color: var(--cor-azul-suave);
+  color: var(--cor-tinta);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
 }
 
 .modal-fechar:hover {
-  background-color: #dce7df;
+  background-color: var(--cor-azul);
 }
 
 .modal-conteudo {
@@ -666,13 +677,14 @@
 
 .modal-info h2 {
   margin: 0 0 6px;
-  font-size: 22px;
+  font-size: 28px;
+  line-height: 1.1;
   padding-right: 28px;
 }
 
 .modal-autores {
   margin: 0 0 12px;
-  color: #397653;
+  color: #46617a;
   font-size: 14px;
   font-weight: 600;
 }
@@ -680,14 +692,14 @@
 .modal-nota {
   margin: 0 0 12px;
   font-size: 14px;
-  color: #263b32;
+  color: var(--cor-tinta);
 }
 
 .modal-resenha {
   margin-bottom: 14px;
   padding: 12px 14px;
-  background-color: #f8faf9;
-  border-left: 3px solid #397653;
+  background-color: var(--cor-fundo);
+  border-left: 3px solid var(--cor-azul-sobreposto);
   border-radius: 0 8px 8px 0;
 }
 
@@ -695,7 +707,7 @@
   display: block;
   font-size: 12px;
   font-weight: 700;
-  color: #263b32;
+  color: var(--cor-tinta);
   margin-bottom: 6px;
 }
 
@@ -703,21 +715,21 @@
   margin: 0;
   font-size: 13px;
   line-height: 1.55;
-  color: #263b32;
+  color: var(--cor-texto);
   white-space: pre-wrap;
 }
 
 .modal-meta {
   margin: 0 0 10px;
   font-size: 12px;
-  color: #65746a;
+  color: var(--cor-texto-suave);
 }
 
 .modal-sinopse {
   margin: 0;
   font-size: 13px;
   line-height: 1.55;
-  color: #4b5d53;
+  color: var(--cor-texto);
 }
 
 @media (max-width: 720px) {
@@ -736,7 +748,7 @@
   }
 
   .perfil-identidade h1 {
-    font-size: 24px;
+    font-size: 30px;
   }
 
   .modal-conteudo {

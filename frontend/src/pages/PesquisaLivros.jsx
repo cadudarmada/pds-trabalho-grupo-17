@@ -3,17 +3,61 @@ import { Link, useNavigate } from "react-router-dom";
 import { API_URL } from "../utils/formatadores";
 import "./PesquisaLivros.css";
 
+function normalizarTexto(texto) {
+  return (texto || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function extrairAutoresSugeridos(listasDeLivros, termoDigitado) {
+  const termoNorm = normalizarTexto(termoDigitado);
+  const palavras = termoNorm.split(/\s+/).filter(Boolean);
+  const vistos = new Map();
+
+  for (const lista of listasDeLivros) {
+    for (const livro of lista) {
+      for (const autor of livro.autores || []) {
+        const autorLimpo = autor.trim();
+        const chave = normalizarTexto(autorLimpo);
+        if (!chave || vistos.has(chave)) {
+          continue;
+        }
+
+        const combinaCompleto = chave.includes(termoNorm);
+        const combinaPalavras =
+          palavras.length > 0 &&
+          palavras.every((palavra) => chave.includes(palavra));
+
+        if (combinaCompleto || combinaPalavras) {
+          vistos.set(chave, {
+            nome: autorLimpo,
+            prioridade: combinaCompleto ? 0 : 1,
+          });
+        }
+      }
+    }
+  }
+
+  return Array.from(vistos.values())
+    .sort((a, b) => a.prioridade - b.prioridade)
+    .slice(0, 3)
+    .map((item) => item.nome);
+}
+
 function PesquisaLivros() {
   const navigate = useNavigate();
   const containerBuscaRef = useRef(null);
 
   const [termo, setTermo] = useState("");
+  const [termoPesquisado, setTermoPesquisado] = useState("");
   const [livros, setLivros] = useState([]);
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState("");
   const [pesquisou, setPesquisou] = useState(false);
 
-  const [sugestoes, setSugestoes] = useState([]);
+  const [sugestoesLivros, setSugestoesLivros] = useState([]);
+  const [sugestoesAutores, setSugestoesAutores] = useState([]);
   const [carregandoSugestoes, setCarregandoSugestoes] = useState(false);
   const [mostrarSugestoes, setMostrarSugestoes] = useState(false);
 
@@ -79,23 +123,38 @@ function PesquisaLivros() {
       setCarregandoSugestoes(true);
 
       try {
-        const resposta = await fetch(
-          `${API_URL}/livros/pesquisa?termo=${encodeURIComponent(
-            termoLimpo
-          )}&max_resultados=5`,
-          { signal: controlador.signal }
+        const [respGeral, respAutor] = await Promise.all([
+          fetch(
+            `${API_URL}/livros/pesquisa?termo=${encodeURIComponent(
+              termoLimpo
+            )}&max_resultados=6`,
+            { signal: controlador.signal }
+          ),
+          fetch(
+            `${API_URL}/livros/pesquisa?termo=${encodeURIComponent(
+              `inauthor:${termoLimpo}`
+            )}&max_resultados=5`,
+            { signal: controlador.signal }
+          ),
+        ]);
+
+        const dadosGeral = respGeral.ok ? await respGeral.json() : { livros: [] };
+        const dadosAutor = respAutor.ok ? await respAutor.json() : { livros: [] };
+
+        const livrosGeral = dadosGeral.livros || [];
+        const livrosAutor = dadosAutor.livros || [];
+
+        const autores = extrairAutoresSugeridos(
+          [livrosAutor, livrosGeral],
+          termoLimpo
         );
 
-        if (!resposta.ok) {
-          setSugestoes([]);
-          return;
-        }
-
-        const dados = await resposta.json();
-        setSugestoes(dados.livros || []);
+        setSugestoesAutores(autores);
+        setSugestoesLivros(livrosGeral.slice(0, 5));
       } catch (erroBusca) {
         if (erroBusca.name !== "AbortError") {
-          setSugestoes([]);
+          setSugestoesAutores([]);
+          setSugestoesLivros([]);
         }
       } finally {
         if (!controlador.signal.aborted) {
@@ -135,9 +194,9 @@ function PesquisaLivros() {
     };
   }, []);
 
-  async function executarPesquisa(termoBusca) {
-    const termoLimpo = termoBusca.trim();
-    if (termoLimpo.length < 2) {
+  async function executarPesquisa(queryApi, rotuloExibicao = queryApi) {
+    const queryLimpa = queryApi.trim();
+    if (queryLimpa.length < 2) {
       setErro("Digite pelo menos 2 caracteres.");
       return;
     }
@@ -146,13 +205,14 @@ function PesquisaLivros() {
     setCarregando(true);
     setErro("");
     setPesquisou(true);
+    setTermoPesquisado(rotuloExibicao.trim());
     setLivros([]);
     setFeedbackPorLivro({});
 
     try {
       const resposta = await fetch(
         `${API_URL}/livros/pesquisa?termo=${encodeURIComponent(
-          termoLimpo
+          queryLimpa
         )}&max_resultados=12`
       );
 
@@ -172,24 +232,31 @@ function PesquisaLivros() {
 
   function handleSubmit(evento) {
     evento.preventDefault();
-    executarPesquisa(termo);
+    executarPesquisa(termo, termo);
   }
 
   function handleAlterarTermo(novoValor) {
     setTermo(novoValor);
     if (novoValor.trim().length < 3) {
-      setSugestoes([]);
+      setSugestoesAutores([]);
+      setSugestoesLivros([]);
       setMostrarSugestoes(false);
     } else {
       setMostrarSugestoes(true);
     }
   }
 
-  function handleSelecionarSugestao(livro) {
+  function handleSelecionarAutor(nomeAutor) {
+    setTermo(nomeAutor);
+    setMostrarSugestoes(false);
+    executarPesquisa(`inauthor:"${nomeAutor}"`, nomeAutor);
+  }
+
+  function handleSelecionarLivro(livro) {
     setTermo(livro.titulo);
     setMostrarSugestoes(false);
     setLivroSelecionado(livro);
-    setLivros((anterior) => (anterior.length > 0 ? anterior : sugestoes));
+    setLivros((anterior) => (anterior.length > 0 ? anterior : sugestoesLivros));
     setPesquisou(true);
   }
 
@@ -287,25 +354,28 @@ function PesquisaLivros() {
     }
   }
 
+  const temSugestoes =
+    sugestoesAutores.length > 0 || sugestoesLivros.length > 0;
+
   const deveExibirDropdown =
     mostrarSugestoes &&
     termo.trim().length >= 3 &&
-    (carregandoSugestoes || sugestoes.length > 0);
+    (carregandoSugestoes || temSugestoes);
 
   return (
     <main className="pagina-pesquisa">
       <section className="introducao">
         <h1>Encontre seu próximo livro</h1>
         <p>
-          Digite o título ou autor para ver sugestões instantâneas e adicionar
-          novas leituras à sua estante.
+          Digite o título ou nome do autor para ver sugestões instantâneas e
+          montar sua estante.
         </p>
 
         <div className="container-busca" ref={containerBuscaRef}>
           <form className="formulario-pesquisa" onSubmit={handleSubmit}>
             <input
               type="text"
-              placeholder="Ex.: O Nome do Vento, Duna, Machado de Assis..."
+              placeholder="Ex.: O Nome do Vento, Machado de Assis, Tolkien..."
               value={termo}
               onFocus={() => {
                 if (termo.trim().length >= 3) {
@@ -324,46 +394,78 @@ function PesquisaLivros() {
 
           {deveExibirDropdown && (
             <div className="dropdown-sugestoes" role="listbox">
-              {carregandoSugestoes && sugestoes.length === 0 ? (
+              {carregandoSugestoes && !temSugestoes ? (
                 <div className="sugestao-estado">Buscando sugestões...</div>
               ) : (
-                sugestoes.map((livro) => {
-                  const jaNaEstante = livrosNaBiblioteca.has(livro.id);
-                  return (
-                    <button
-                      key={livro.id}
-                      type="button"
-                      className="sugestao-item"
-                      role="option"
-                      onClick={() => handleSelecionarSugestao(livro)}
-                    >
-                      {livro.capa ? (
-                        <img
-                          src={livro.capa}
-                          alt=""
-                          className="sugestao-capa"
-                        />
-                      ) : (
-                        <div className="sugestao-capa sugestao-sem-capa">
-                          Livro
-                        </div>
-                      )}
+                <>
+                  {sugestoesAutores.length > 0 && (
+                    <div className="sugestoes-grupo">
+                      <div className="sugestoes-rotulo">Autores</div>
+                      {sugestoesAutores.map((autor) => (
+                        <button
+                          key={autor}
+                          type="button"
+                          className="sugestao-item sugestao-autor"
+                          role="option"
+                          onClick={() => handleSelecionarAutor(autor)}
+                        >
+                          <span className="sugestao-icone-autor" aria-hidden="true">
+                            ✎
+                          </span>
+                          <div className="sugestao-info">
+                            <strong>{autor}</strong>
+                            <span>Ver livros deste autor</span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
-                      <div className="sugestao-info">
-                        <strong>{livro.titulo}</strong>
-                        <span>
-                          {livro.autores?.length > 0
-                            ? livro.autores.join(", ")
-                            : "Autor não informado"}
-                        </span>
-                      </div>
+                  {sugestoesLivros.length > 0 && (
+                    <div className="sugestoes-grupo">
+                      <div className="sugestoes-rotulo">Livros</div>
+                      {sugestoesLivros.map((livro) => {
+                        const jaNaEstante = livrosNaBiblioteca.has(livro.id);
+                        return (
+                          <button
+                            key={livro.id}
+                            type="button"
+                            className="sugestao-item"
+                            role="option"
+                            onClick={() => handleSelecionarLivro(livro)}
+                          >
+                            {livro.capa ? (
+                              <img
+                                src={livro.capa}
+                                alt=""
+                                className="sugestao-capa"
+                              />
+                            ) : (
+                              <div className="sugestao-capa sugestao-sem-capa">
+                                Livro
+                              </div>
+                            )}
 
-                      {jaNaEstante && (
-                        <span className="sugestao-tag-salvo">Na estante</span>
-                      )}
-                    </button>
-                  );
-                })
+                            <div className="sugestao-info">
+                              <strong>{livro.titulo}</strong>
+                              <span>
+                                {livro.autores?.length > 0
+                                  ? livro.autores.join(", ")
+                                  : "Autor não informado"}
+                              </span>
+                            </div>
+
+                            {jaNaEstante && (
+                              <span className="sugestao-tag-salvo">
+                                Na estante
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )}
@@ -379,7 +481,7 @@ function PesquisaLivros() {
 
         {!carregando && pesquisou && livros.length === 0 && !erro && (
           <p className="mensagem-pesquisa">
-            Nenhum livro encontrado para &ldquo;{termo}&rdquo;.
+            Nenhum livro encontrado para &ldquo;{termoPesquisado || termo}&rdquo;.
           </p>
         )}
 
